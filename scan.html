@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>
+(function () {
+  try {
+    var pref = localStorage.getItem("recueil-theme");
+    if (pref === "light" || pref === "dark") {
+      document.documentElement.setAttribute("data-theme", pref);
+    }
+  } catch (e) {}
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fac-similé — Recueil</title>
+<meta name="description" content="Emplacement du fac-similé numérisé (maquette).">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="wordmark" href="index.html">Recueil</a>
+    <div class="header-controls">
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="results.html">Recherche</a>
+        <a href="about.html">À propos</a>
+      </nav>
+      <div class="theme-switcher" role="group" aria-label="Thème d'affichage">
+        <button type="button" class="theme-btn" data-theme-choice="auto">Auto</button>
+        <button type="button" class="theme-btn" data-theme-choice="light">Clair</button>
+        <button type="button" class="theme-btn" data-theme-choice="dark">Sombre</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <div class="scan-placeholder">
+    <p class="text-kicker" id="scan-ref">Fac-similé</p>
+    <h1 class="text-title" style="font-size:1.3rem;">Consultation du fac-similé original</h1>
+
+    <div class="scan-frame">
+      <p>Dans le produit final, cet emplacement affiche les pages numérisées du <em>Moniteur</em> correspondant à ce texte, en regard de sa transcription. Dans cette maquette statique, aucun fac-similé n'est chargé.</p>
+    </div>
+
+    <p class="scan-link-row">
+      <a class="scan-link" href="text.html">Retour au texte</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Projet indépendant de republication de textes officiels. Non affilié à l'État haïtien. Seule la version publiée au <em>Moniteur</em> fait foi — voir la page <a href="about.html">à propos</a>.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var ref = params.get("ref");
+  if (ref) {
+    var el = document.getElementById("scan-ref");
+    if (el) el.textContent = "Fac-similé — " + ref;
+  }
+})();
+</script>
+</body>
+</html>

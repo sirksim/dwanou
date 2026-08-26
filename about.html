@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>
+(function () {
+  try {
+    var pref = localStorage.getItem("recueil-theme");
+    if (pref === "light" || pref === "dark") {
+      document.documentElement.setAttribute("data-theme", pref);
+    }
+  } catch (e) {}
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos — Recueil</title>
+<meta name="description" content="Méthode, provenance des documents, avertissement et licence.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="wordmark" href="index.html">Recueil</a>
+    <div class="header-controls">
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="results.html">Recherche</a>
+        <a href="about.html" aria-current="page">À propos</a>
+      </nav>
+      <div class="theme-switcher" role="group" aria-label="Thème d'affichage">
+        <button type="button" class="theme-btn" data-theme-choice="auto">Auto</button>
+        <button type="button" class="theme-btn" data-theme-choice="light">Clair</button>
+        <button type="button" class="theme-btn" data-theme-choice="dark">Sombre</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <div class="about-content">
+    <h1>À propos</h1>
+
+    <section>
+      <h2>Ce que fait ce site</h2>
+      <p>Recueil republie des lois, décrets et arrêtés parus au <em>Moniteur</em>, le journal officiel de la République d'Haïti. Le site ne commente pas les textes, ne les annote pas et ne les consolide pas avec leurs modifications successives. Il en reproduit le contenu tel que publié, et l'indique clairement lorsque cette reproduction n'a pas encore été vérifiée.</p>
+    </section>
+
+    <section>
+      <h2>Méthode</h2>
+      <p>Chaque texte provient d'un fac-similé numérisé du <em>Moniteur</em>. Ce fac-similé est traité par reconnaissance optique de caractères (OCR), puis la transcription obtenue est comparée au scan, page par page, par au moins une personne.</p>
+      <p>Un texte porte la mention <strong>« relu et vérifié »</strong> lorsque cette comparaison a été effectuée et que les écarts constatés ont été corrigés. Il porte la mention <strong>« non encore relu »</strong> lorsque seule la reconnaissance automatique a été appliquée : la transcription peut alors contenir des erreurs qui n'ont pas encore été repérées.</p>
+      <p>Certains passages, même dans un texte relu, restent difficiles à établir avec certitude — encre effacée, page tachée, caractères illisibles sur l'original. Ces passages sont signalés par un soulignement pointillé ; le fait de les survoler ou de leur donner le focus affiche une brève explication de l'incertitude.</p>
+    </section>
+
+    <section>
+      <h2>Provenance des documents</h2>
+      <p>Les fac-similés proviennent de collections publiques du <em>Moniteur</em>. Leur qualité est inégale : certains numéros sont nets, d'autres sont des photocopies de photocopies, avec des pages manquantes, des marges coupées ou une typographie d'origine dégradée par l'âge du papier. Le lien vers le fac-similé, présent en haut et en bas de chaque texte, permet de consulter la source telle quelle et de juger par soi-même de la fidélité de la transcription.</p>
+    </section>
+
+    <section>
+      <h2>Avertissement</h2>
+      <p>Ce site n'est pas un service officiel de l'État haïtien et n'est affilié à aucune institution publique. Il ne fournit pas de conseil juridique et ne se substitue pas à une consultation professionnelle.</p>
+      <p>Seule la version d'un texte publiée au <em>Moniteur</em> fait foi. En cas de divergence entre une transcription proposée ici et le fac-similé original, c'est le fac-similé qui prévaut. Une transcription marquée « non encore relu » doit être traitée avec une prudence particulière.</p>
+      <p>Les exploitants de ce site déclinent toute responsabilité quant aux conséquences d'un usage des textes reproduits, notamment lorsque cet usage repose sur une transcription non encore vérifiée.</p>
+    </section>
+
+    <section>
+      <h2>Licence</h2>
+      <p>Les textes de loi eux-mêmes, en tant qu'actes officiels de l'État, ne sont grevés d'aucun droit d'auteur et appartiennent au domaine public. Le travail de transcription, de mise en forme et de vérification produit par ce projet est mis à disposition librement, sans restriction de réutilisation, à condition d'en indiquer la source et de renvoyer, chaque fois que possible, au fac-similé original correspondant.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Projet indépendant de republication de textes officiels. Non affilié à l'État haïtien. Seule la version publiée au <em>Moniteur</em> fait foi.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

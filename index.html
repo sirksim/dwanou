@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>
+(function () {
+  try {
+    var pref = localStorage.getItem("recueil-theme");
+    if (pref === "light" || pref === "dark") {
+      document.documentElement.setAttribute("data-theme", pref);
+    }
+  } catch (e) {}
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recueil — lois, décrets et arrêtés d'Haïti</title>
+<meta name="description" content="Répertoire indépendant des textes publiés au Moniteur, transcrits et consultables, avec renvoi systématique au fac-similé original.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="wordmark" href="index.html">Recueil</a>
+    <div class="header-controls">
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="results.html">Recherche</a>
+        <a href="about.html">À propos</a>
+      </nav>
+      <div class="theme-switcher" role="group" aria-label="Thème d'affichage">
+        <button type="button" class="theme-btn" data-theme-choice="auto">Auto</button>
+        <button type="button" class="theme-btn" data-theme-choice="light">Clair</button>
+        <button type="button" class="theme-btn" data-theme-choice="dark">Sombre</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+
+  <section class="hero">
+    <h1>Recueil</h1>
+    <p>Les lois, décrets et arrêtés publiés au <em>Moniteur</em>, transcrits et rendus consultables — sans commentaire ni interprétation, toujours reliés au fac-similé original.</p>
+
+    <form class="search-form" action="results.html" method="get" role="search">
+      <label class="visually-hidden" for="q">Rechercher un texte</label>
+      <input class="search-input" type="search" id="q" name="q" placeholder="Rechercher par titre, numéro ou mot-clé…" autocomplete="off">
+      <button class="search-submit" type="submit">Rechercher</button>
+    </form>
+  </section>
+
+  <h2 class="section-heading">Textes récemment ajoutés</h2>
+
+  <ul class="entry-list">
+    <li class="entry">
+      <p class="entry-title"><a href="text.html">Loi du 3 janvier 2003 modifiant certaines dispositions de la loi du 22 septembre 1995 relative à l'état civil</a></p>
+      <p class="entry-meta">
+        <span>3 janvier 2003</span>
+        <span>Loi</span>
+        <span>Moniteur n° 2 du 9 janvier 2003</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">●</span>Relu et vérifié</p>
+    </li>
+    <li class="entry">
+      <p class="entry-title"><a href="text.html">Arrêté du 8 juin 2011 portant réorganisation des archives de l'état civil de l'arrondissement de Port-au-Prince</a></p>
+      <p class="entry-meta">
+        <span>8 juin 2011</span>
+        <span>Arrêté</span>
+        <span>Moniteur n° 60 du 20 juin 2011</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">○</span>Non encore relu</p>
+    </li>
+    <li class="entry">
+      <p class="entry-title"><a href="text.html">Loi du 22 septembre 1995 organisant l'état civil en République d'Haïti</a></p>
+      <p class="entry-meta">
+        <span>22 septembre 1995</span>
+        <span>Loi</span>
+        <span>Moniteur n° 71 du 5 octobre 1995</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">●</span>Relu et vérifié</p>
+    </li>
+    <li class="entry">
+      <p class="entry-title"><a href="text.html">Décret du 14 février 2008 fixant les droits perçus à l'occasion de la délivrance des actes de l'état civil</a></p>
+      <p class="entry-meta">
+        <span>14 février 2008</span>
+        <span>Décret</span>
+        <span>Moniteur n° 15 du 3 mars 2008</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">○</span>Non encore relu</p>
+    </li>
+    <li class="entry">
+      <p class="entry-title"><a href="text.html">Arrêté du 19 novembre 1999 portant nomination des officiers de l'état civil suppléants</a></p>
+      <p class="entry-meta">
+        <span>19 novembre 1999</span>
+        <span>Arrêté</span>
+        <span>Moniteur n° 88 du 29 novembre 1999</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">○</span>Non encore relu</p>
+    </li>
+  </ul>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Projet indépendant de republication de textes officiels. Non affilié à l'État haïtien. Seule la version publiée au <em>Moniteur</em> fait foi — voir la page <a href="about.html">à propos</a>.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

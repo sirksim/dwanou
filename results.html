@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>
+(function () {
+  try {
+    var pref = localStorage.getItem("recueil-theme");
+    if (pref === "light" || pref === "dark") {
+      document.documentElement.setAttribute("data-theme", pref);
+    }
+  } catch (e) {}
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche — Recueil</title>
+<meta name="description" content="Recherche parmi les lois, décrets et arrêtés transcrits.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="wordmark" href="index.html">Recueil</a>
+    <div class="header-controls">
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="results.html" aria-current="page">Recherche</a>
+        <a href="about.html">À propos</a>
+      </nav>
+      <div class="theme-switcher" role="group" aria-label="Thème d'affichage">
+        <button type="button" class="theme-btn" data-theme-choice="auto">Auto</button>
+        <button type="button" class="theme-btn" data-theme-choice="light">Clair</button>
+        <button type="button" class="theme-btn" data-theme-choice="dark">Sombre</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+
+  <h1 class="visually-hidden">Résultats de recherche</h1>
+
+  <form class="search-form" action="results.html" method="get" role="search" style="margin-top:2rem;">
+    <label class="visually-hidden" for="q">Rechercher un texte</label>
+    <input class="search-input" type="search" id="q" name="q" placeholder="Rechercher par titre, numéro ou mot-clé…" autocomplete="off">
+    <button class="search-submit" type="submit">Rechercher</button>
+  </form>
+
+  <div class="filters">
+    <div class="filter-group">
+      <label for="filter-type">Type</label>
+      <select id="filter-type">
+        <option value="all">Tous les types</option>
+        <option value="loi">Loi</option>
+        <option value="decret">Décret</option>
+        <option value="arrete">Arrêté</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="filter-decade">Décennie</label>
+      <select id="filter-decade">
+        <option value="all">Toutes les décennies</option>
+        <option value="1980">1980–1989</option>
+        <option value="1990">1990–1999</option>
+        <option value="2000">2000–2009</option>
+        <option value="2010">2010–2019</option>
+      </select>
+    </div>
+    <div class="filter-group text-filter">
+      <label for="filter-text">Filtrer par mot du titre</label>
+      <input type="text" id="filter-text" placeholder="ex. état civil, cadastre…">
+    </div>
+  </div>
+
+  <p class="result-count" id="result-count">6 textes trouvés</p>
+
+  <ul class="entry-list" id="results-list">
+
+    <li class="entry" data-type="loi" data-decade="1990" data-search-text="Loi du 22 septembre 1995 organisant l'état civil en République d'Haïti">
+      <p class="entry-title"><a href="text.html">Loi du 22 septembre 1995 organisant l'état civil en République d'Haïti</a></p>
+      <p class="entry-meta">
+        <span>22 septembre 1995</span>
+        <span>Loi</span>
+        <span>Moniteur n° 71 du 5 octobre 1995</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">●</span>Relu et vérifié</p>
+    </li>
+
+    <li class="entry" data-type="loi" data-decade="2000" data-search-text="Loi du 3 janvier 2003 modifiant certaines dispositions de la loi du 22 septembre 1995 relative à l'état civil">
+      <p class="entry-title"><a href="text.html">Loi du 3 janvier 2003 modifiant certaines dispositions de la loi du 22 septembre 1995 relative à l'état civil</a></p>
+      <p class="entry-meta">
+        <span>3 janvier 2003</span>
+        <span>Loi</span>
+        <span>Moniteur n° 2 du 9 janvier 2003</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">●</span>Relu et vérifié</p>
+    </li>
+
+    <li class="entry" data-type="decret" data-decade="1980" data-search-text="Décret du 12 avril 1987 portant création de l'Office national du cadastre et de la conservation foncière">
+      <p class="entry-title"><a href="text.html">Décret du 12 avril 1987 portant création de l'Office national du cadastre et de la conservation foncière</a></p>
+      <p class="entry-meta">
+        <span>12 avril 1987</span>
+        <span>Décret</span>
+        <span>Moniteur n° 34 du 18 mai 1987</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">●</span>Relu et vérifié</p>
+    </li>
+
+    <li class="entry" data-type="decret" data-decade="2000" data-search-text="Décret du 14 février 2008 fixant les droits perçus à l'occasion de la délivrance des actes de l'état civil">
+      <p class="entry-title"><a href="text.html">Décret du 14 février 2008 fixant les droits perçus à l'occasion de la délivrance des actes de l'état civil</a></p>
+      <p class="entry-meta">
+        <span>14 février 2008</span>
+        <span>Décret</span>
+        <span>Moniteur n° 15 du 3 mars 2008</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">○</span>Non encore relu</p>
+    </li>
+
+    <li class="entry" data-type="arrete" data-decade="1990" data-search-text="Arrêté du 19 novembre 1999 portant nomination des officiers de l'état civil suppléants">
+      <p class="entry-title"><a href="text.html">Arrêté du 19 novembre 1999 portant nomination des officiers de l'état civil suppléants</a></p>
+      <p class="entry-meta">
+        <span>19 novembre 1999</span>
+        <span>Arrêté</span>
+        <span>Moniteur n° 88 du 29 novembre 1999</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">○</span>Non encore relu</p>
+    </li>
+
+    <li class="entry" data-type="arrete" data-decade="2010" data-search-text="Arrêté du 8 juin 2011 portant réorganisation des archives de l'état civil de l'arrondissement de Port-au-Prince">
+      <p class="entry-title"><a href="text.html">Arrêté du 8 juin 2011 portant réorganisation des archives de l'état civil de l'arrondissement de Port-au-Prince</a></p>
+      <p class="entry-meta">
+        <span>8 juin 2011</span>
+        <span>Arrêté</span>
+        <span>Moniteur n° 60 du 20 juin 2011</span>
+      </p>
+      <p class="entry-status"><span class="status-dot">○</span>Non encore relu</p>
+    </li>
+
+  </ul>
+
+  <p class="no-results" id="no-results">Aucun texte ne correspond à ces critères.</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Projet indépendant de republication de textes officiels. Non affilié à l'État haïtien. Seule la version publiée au <em>Moniteur</em> fait foi — voir la page <a href="about.html">à propos</a>.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
