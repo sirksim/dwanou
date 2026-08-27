@@ -72,6 +72,11 @@ Les chemins peuvent s'écrire avec `\` ou `/` indifféremment, y compris
    supposition optionnelle : `[[*peut-être « ravitaillement »*]]`).
    Ne reformatez pas, ne recoupez pas les lignes : elles servent aux
    signalements d'erreur.
+   Si le scan contient des pages étrangères au texte légal lui-même
+   (encart publicitaire, article relié par erreur avec le décret,
+   etc.), ne les transcrivez pas du tout : ce n'est pas un passage
+   illisible à marquer avec `[[*...*]]`, c'est du contenu qui n'existe
+   simplement pas pour `transcription.txt`.
 4. Supprimez le bloc d'en-tête `///` en haut du fichier.
 5. `bin/build documents/<slug>`
    → écrit `output.xml` et `eids.lock`, après validation complète.
@@ -147,6 +152,13 @@ s'appliquent :
   partie du mot (`avant-\ngarde`), il disparaît aussi (`avantgarde`) :
   une erreur de français qu'un relecteur corrigera comme n'importe
   quelle autre coquille de transcription, pas un cas à gérer à part.
+- Un scan peut contenir des pages sans rapport avec le texte légal
+  (contenu relié par erreur avec le décret lors du scan). Rien ne les
+  détecte automatiquement : le relecteur les reconnaît en comparant au
+  scan et les omet simplement de `transcription.txt`, comme n'importe
+  quel autre défaut du support papier. `meta.yaml.source.pages` reste
+  le nombre de pages du PDF scanné tel quel, pas le nombre de pages
+  effectivement transcrites.
 
 ## Tests
 
