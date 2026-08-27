@@ -8,22 +8,33 @@ from src.parser.lists import consume_content
 from src.tree import Node, count_illegible
 
 _ARTICLE_RE = re.compile(
-    r"^\s*(?:Article|Art\.?)\s+(1er|premier|\d+)\s*(bis|ter|quater)?\s*[.\-–—:]*\s*",
+    r"^\s*(?:Article|Art\.?)\s+(1er|premier|\d+)\s*(?:\.(\d+))?\s*(bis|ter|quater)?\s*[.\-–—:]*\s*",
     re.IGNORECASE,
 )
 
 
-def normalize_article_num(ordinal: str, suffix: str | None) -> str:
+def normalize_article_num(ordinal: str, subnum: str | None, suffix: str | None) -> str:
+    # `Article 3.1.-` is a distinct, deliberately inserted article, not a
+    # continuation of `Article 3.-` -- it needs its own num_norm (and thus
+    # its own eId) or two unrelated articles collide on `art_3`. Folded in
+    # with an underscore, the same way `bis`/`ter` already are, so
+    # `check_article_numbering`'s `isdigit()` gap check still skips it
+    # rather than treating "4" -> "3_1" as a numbering gap.
     low = ordinal.strip().lower()
     base = "1" if low in ("1er", "premier") else ordinal.strip()
-    return f"{base}_{suffix.lower()}" if suffix else base
+    if subnum:
+        base = f"{base}_{subnum.strip()}"
+    if suffix:
+        base = f"{base}_{suffix.lower()}"
+    return base
 
 
 def consume_article(tokens: list, i: int) -> tuple[Node, int]:
     tok = tokens[i]
     m = _ARTICLE_RE.match(tok.text)
     ordinal = m.group(1) if m else (tok.num or "")
-    suffix = m.group(2) if m else None
+    subnum = m.group(2) if m else None
+    suffix = m.group(3) if m else None
 
     # num_raw is just the literal label ("Article 2.-"), not the whole
     # line -- matched against `raw` (not the normalised `text`) so it
@@ -32,7 +43,7 @@ def consume_article(tokens: list, i: int) -> tuple[Node, int]:
     num_raw = raw_label_match.group(0).strip() if raw_label_match else tok.raw.strip()
 
     node = Node(type="article", num_raw=num_raw)
-    node.num_norm = normalize_article_num(ordinal, suffix)
+    node.num_norm = normalize_article_num(ordinal, subnum, suffix)
     node.provenance = {"lines": list(tok.lines)}
 
     heading_remainder = _ARTICLE_RE.sub("", tok.text, count=1).strip()
