@@ -19,10 +19,25 @@ from src.parser.lexer import tokenize
 from src.tree import build_document, total_illegible
 
 
+def _normalize_path(raw: str) -> Path:
+    """Accepts a path argument written with either slash style.
+
+    The pipeline usually runs inside a Linux Docker container, where a
+    backslash is just an ordinary filename character, not a separator --
+    so a Windows-style path like `.\\documents\\foo\\source.pdf`, typed
+    naturally in PowerShell, doesn't resolve to a real path at all; it's
+    silently treated as one long literal filename instead. Normalizing
+    to forward slashes fixes that, and is a no-op everywhere else: `/`
+    is already a valid separator on Windows too, so this is safe
+    regardless of which platform the CLI actually ends up running on.
+    """
+    return Path(raw.replace("\\", "/")).resolve()
+
+
 # --- parsepdf ----------------------------------------------------------------
 
 def cmd_parsepdf(args: argparse.Namespace) -> int:
-    source = Path(args.pdf).resolve()
+    source = _normalize_path(args.pdf)
     if not source.exists():
         print(f"parsepdf: fichier introuvable : {source}", file=sys.stderr)
         return 1
@@ -99,7 +114,7 @@ def _write_meta_stub(meta_path: Path, source: Path, pages: int) -> None:
 # --- build ---------------------------------------------------------------
 
 def cmd_build(args: argparse.Namespace) -> int:
-    doc_dir = Path(args.document_dir).resolve()
+    doc_dir = _normalize_path(args.document_dir)
     transcription_path = doc_dir / "transcription.txt"
     meta_path = doc_dir / "meta.yaml"
 

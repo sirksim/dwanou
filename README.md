@@ -46,6 +46,21 @@ disent précisément ce qui manque si ce n'est pas le cas.
 Pour lancer `build` sans Docker, il suffit de Python 3.11+ avec `lxml`
 et `PyYAML` (`pip install lxml PyYAML`, ou `pip install -e .`).
 
+**PowerShell natif (pas Git Bash/WSL) :** utilisez `bin/parsepdf.ps1`
+et `bin/build.ps1` à la place — mêmes arguments, même comportement
+(Docker si l'image existe, sinon binaires locaux). Si PowerShell
+refuse de les lancer avec une erreur du genre *"cannot be loaded
+because running scripts is disabled on this system"*, c'est la
+politique d'exécution par défaut de Windows ; contournez-la pour cet
+appel précis avec :
+
+```
+powershell -ExecutionPolicy Bypass -File bin\parsepdf.ps1 documents\<slug>\source.pdf
+```
+
+Les chemins peuvent s'écrire avec `\` ou `/` indifféremment, y compris
+à l'intérieur du conteneur Docker.
+
 ## Flux de travail
 
 1. Placez le scan dans `documents/<slug>/source.pdf`.
