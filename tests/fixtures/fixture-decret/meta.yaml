@@ -1,0 +1,16 @@
+slug: fixture-test
+type: decret
+date: 2026-06-02
+gazette:
+  name: Le Moniteur
+  issue: "Spécial N° 27-A"
+  year_of_publication: 181
+  date: 2026-06-02
+source:
+  url: TODO
+  sha256: "0000000000000000000000000000000000000000000000000000000000000"
+  pages: 1
+transcription:
+  status: brute
+  by: test-fixture
+  date: 2026-08-26

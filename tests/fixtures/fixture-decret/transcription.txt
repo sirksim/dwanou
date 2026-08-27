@@ -1,0 +1,53 @@
+/// ─────────────────────────────────────────────────────────────
+/// DWA NOU — FICHIER DE TRANSCRIPTION
+/// (bloc de test, à ignorer)
+/// ─────────────────────────────────────────────────────────────
+
+RÉPUBLIQUE D'HAÏTI
+
+DÉCRET FIXANT LES MODALITÉS DE TEST DU PIPELINE
+
+LE CONSEIL DES MINISTRES
+
+Vu les articles 136, 139 et 140 de la Constitution ;
+Vu le décret du 10 janvier 2020 sur l'organisation administrative ;
+
+Considérant qu'il est nécessaire de tester le pipeline avant de
+l'utiliser sur un vrai texte ;
+Considérant que ce document est purement synthétique ;
+
+Sur le rapport du Ministre de la Justice ;
+
+Et après délibération,
+
+DÉCRÈTE :
+
+TITRE PREMIER
+DISPOSITIONS GÉNÉRALES
+
+CHAPITRE I
+DU CHAMP D'APPLICATION
+
+Article 1er.- Le présent décret fixe les modalités de test du pipeline
+de transcription.
+
+Article 2.- Les catégories suivantes sont soumises au présent décret :
+
+1° les décrets ;
+2° les lois, à savoir :
+a) les lois ordinaires ;
+b) les lois organiques ;
+3° les arrêtés [[*peut-être « ministériels »*]].
+
+Toutefois, les dispositions ci-dessus ne s'appliquent pas aux textes
+antérieurs à la présente réforme administrative en cours depuis longtemps.
+
+Article 4.- Un cas particulier est prévu à cet effet.
+
+Donné à Port-au-Prince, le 2 juin 2026, an 223e de l'Indépendance.
+
+Le Premier Ministre,
+Jean Exemple
+
+Le Ministre de la Justice,
+Marie Exemple

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Thin wrapper: run the pipeline's Docker image if it's built, otherwise
+# fall back to local binaries -- and if those are missing too, say
+# exactly what to install rather than failing deep inside ocrmypdf.
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
+IMAGE="dwanou-pipeline"
+
+if command -v docker >/dev/null 2>&1 && docker image inspect "$IMAGE" >/dev/null 2>&1; then
+    exec docker run --rm -v "$ROOT:/work" -w /work "$IMAGE" parsepdf "$@"
+fi
+
+missing=()
+for tool in ocrmypdf tesseract gs python3; do
+    command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
+done
+
+if [ "${#missing[@]}" -gt 0 ]; then
+    echo "parsepdf: no '$IMAGE' Docker image found, and these local tools are missing:" >&2
+    printf '  - %s\n' "${missing[@]}" >&2
+    echo "" >&2
+    echo "Build the image instead (recommended, especially on Windows):" >&2
+    echo "  docker build -t $IMAGE -f docker/Dockerfile ." >&2
+    exit 1
+fi
+
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m src.cli parsepdf "$@"

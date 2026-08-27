@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# OCR intermediates are disposable -- only the raw text sidecar is kept,
+# so a contributor can see what the machine originally produced even
+# after they've overwritten transcription.txt with corrections.
+documents/*/ocr/*
+!documents/*/ocr/raw.txt
+
+# The parse tree is a debugging aid, not a documented artefact.
+documents/*/tree.json
+
+# Transient lock files left behind by opening a PDF in LibreOffice/Word
+# to check it against the transcription -- never meant to be committed.
+.~lock.*#

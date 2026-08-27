@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# `build` only needs Python + lxml/PyYAML, so it runs locally whenever
+# those are available. It falls back to the same Docker image as
+# parsepdf for contributors who set up nothing but Docker.
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
+IMAGE="dwanou-pipeline"
+
+if python3 -c "import lxml, yaml" >/dev/null 2>&1; then
+    export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+    exec python3 -m src.cli build "$@"
+fi
+
+if command -v docker >/dev/null 2>&1 && docker image inspect "$IMAGE" >/dev/null 2>&1; then
+    exec docker run --rm -v "$ROOT:/work" -w /work "$IMAGE" build "$@"
+fi
+
+echo "build: python3 is missing the 'lxml' and/or 'pyyaml' packages, and no" >&2
+echo "  '$IMAGE' Docker image was found either." >&2
+echo "" >&2
+echo "Install locally:" >&2
+echo "  pip install lxml PyYAML" >&2
+echo "...or build the Docker image:" >&2
+echo "  docker build -t $IMAGE -f docker/Dockerfile ." >&2
+exit 1

@@ -1,0 +1,16 @@
+slug: etat-urgence
+type: TODO
+date: TODO
+gazette:
+  name: TODO
+  issue: TODO
+  year_of_publication: TODO
+  date: TODO
+source:
+  url: TODO
+  sha256: 5e9f133355070aa2acbd857dbd0e8e3fb8d5e05e8e435bf9f4e51d32c726736d
+  pages: 4
+transcription:
+  status: brute
+  by: TODO
+  date: TODO

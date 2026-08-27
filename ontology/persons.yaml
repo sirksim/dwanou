@@ -1,0 +1,4 @@
+# Ontologie centrale pour persons -- pas encore branchée dans le pipeline
+# (l'injection d'ontologie est l'étape 5 de l'ordre de construction ;
+# ce build couvre les étapes 1 à 4). Voir src/ontology.py (à écrire) et
+# README.md > "Statut de l'implémentation".

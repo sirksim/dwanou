@@ -1,0 +1,69 @@
+name: Erreur de transcription
+description: Signaler un mot ou un passage mal transcrit dans un document.
+title: "[transcription] "
+labels: ["transcription"]
+body:
+  - type: dropdown
+    id: document
+    attributes:
+      label: Document
+      description: Le slug du document concerné (dossier sous documents/).
+      options:
+        - 2026-06-02-etat-urgence
+        - autre (précisez dans la description ci-dessous)
+    validations:
+      required: true
+
+  - type: input
+    id: provision
+    attributes:
+      label: Disposition
+      description: >
+        Préférez ceci à un numéro de ligne : ça reste stable après une
+        modification du fichier, et ça correspond directement à un eId.
+      placeholder: "Art. 14, alinéa 2"
+    validations:
+      required: true
+
+  - type: input
+    id: permalink
+    attributes:
+      label: Permalien vers la ligne
+      description: >
+        Dans GitHub, ouvrez transcription.txt, sélectionnez la ou les
+        lignes concernées, puis appuyez sur « y » pour figer le lien
+        sur le commit actuel. Un lien non figé se désynchronise dès
+        qu'une ligne voisine change.
+      placeholder: "https://github.com/.../blob/<sha>/documents/.../transcription.txt#L123"
+    validations:
+      required: true
+
+  - type: textarea
+    id: texte-transcrit
+    attributes:
+      label: Texte tel que transcrit
+      description: Copiez-collez le texte actuel de transcription.txt.
+    validations:
+      required: true
+
+  - type: textarea
+    id: texte-correct
+    attributes:
+      label: Texte tel qu'il devrait être
+      description: >
+        Le texte correct. Une coquille du texte de loi original ne se
+        corrige pas ici — elle fait partie du texte ; seule une erreur
+        de lecture de la machine ou du transcripteur compte.
+    validations:
+      required: true
+
+  - type: textarea
+    id: capture
+    attributes:
+      label: Capture d'écran (optionnel)
+      description: >
+        Uniquement si le scan lui-même est difficile à lire — pas en
+        remplacement du texte ci-dessus. Le texte tapé est cherchable
+        et comparable automatiquement ; une image ne l'est pas.
+    validations:
+      required: false
