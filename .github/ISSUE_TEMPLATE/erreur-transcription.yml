@@ -9,7 +9,7 @@ body:
       label: Document
       description: Le slug du document concerné (dossier sous documents/).
       options:
-        - 2026-06-02-etat-urgence
+        - 2026-06-02-decret-etat-urgence
         - autre (précisez dans la description ci-dessous)
     validations:
       required: true
