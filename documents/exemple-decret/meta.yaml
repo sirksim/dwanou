@@ -15,7 +15,10 @@ date: 2024-01-15
 gazette:
   name: Le Moniteur
   issue: "Spécial N° 1-A"
-  year_of_publication: 221
+  # Pas l'année civile (déjà `date` ci-dessous, ni celle de `gazette.date`) :
+  # le compte d'années depuis l'Indépendance tel qu'imprimé sur Le Moniteur
+  # et repris dans la formule de clôture ("an 221e de l'Indépendance").
+  annee_independance: 221
   date: 2024-01-15
 
 source:

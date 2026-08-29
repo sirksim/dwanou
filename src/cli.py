@@ -93,7 +93,7 @@ def _write_meta_stub(meta_path: Path, source: Path, pages: int) -> None:
         "gazette": {
             "name": "TODO",
             "issue": "TODO",
-            "year_of_publication": "TODO",
+            "annee_independance": "TODO",
             "date": "TODO",
         },
         "source": {
