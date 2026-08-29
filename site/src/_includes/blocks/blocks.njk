@@ -1,0 +1,116 @@
+{# One macro per addressable block kind (article, paragraph, list item,
+   citation, recital, signature), all composing the shared `blockShell` for
+   their id/actions/status-badge chrome -- see the plan's "Block model &
+   templates" section. A hierarchy level (title/chapter/section) is a
+   navigable anchor but not itself a shareable "block" (no citation
+   action), so it gets an id without the actions row.
+
+   Every render macro takes `(node, ctx)`, where `ctx` bundles the values
+   every block needs regardless of kind: `slug` (the document), `site`
+   (repo/commitSha, for the issueUrl filter), `status` (this document's
+   transcription status, repeated at every block per the design), and
+   `docLabel` (a short "Décret sur l'état d'urgence"-style citation
+   suffix, used in the copy action's citation line). #}
+
+{% macro statusPill(status) %}
+<a class="status-pill status-{{ status }}" href="#transcription-status" title="Statut de transcription : {{ status | statusLabel }}">{{ status | upper }}</a>
+{% endmacro %}
+
+{% macro statusBanner(transcription) %}
+<p class="status-banner status-{{ transcription.status }}" id="transcription-status">
+  Transcription <strong>{{ transcription.status | statusLabel }}</strong>{% if transcription.by %}, par {{ transcription.by }}{% endif %}{% if transcription.date %}, le {{ transcription.date }}{% endif %}.
+</p>
+{% endmacro %}
+
+{% macro blockActions(node, ctx) %}
+<div class="block-actions">
+  <button type="button" class="action action-copy" data-action="copy">Copier</button>
+  <button type="button" class="action action-copy-text" data-action="copy-text">Texte seul</button>
+  <a class="action action-report" href="{{ node | issueUrl(ctx.slug, ctx.site.commitSha) }}" target="_blank" rel="noopener">Signaler une erreur</a>
+  <a class="action action-share" href="/assets/cards/{{ ctx.slug }}/{{ node.subId }}.png" download>Partager en image</a>
+</div>
+{% endmacro %}
+
+{% macro blockShell(node, ctx, cssClass, tag) %}
+{% set tag = tag or "div" %}
+<{{ tag }} class="block {{ cssClass }}" id="{{ node.subId }}" data-block data-subid="{{ node.subId }}" data-citation="{{ node.label }} — {{ ctx.docLabel }}" data-text="{{ node.text }}">
+  <div class="block-body">{{ caller() }}</div>
+  <div class="block-meta">
+    {{ statusPill(ctx.status) }}
+    {{ blockActions(node, ctx) }}
+  </div>
+</{{ tag }}>
+{% endmacro %}
+
+{% macro renderRuns(runs) %}{% for r in runs %}{% if r.type == "illegible" %}<mark class="illisible" title="Passage illisible dans le scan — meilleure supposition affichée">{{ r.text }}</mark>{% else %}{{ r.text }}{% endif %}{% endfor %}{% endmacro %}
+
+{% macro renderParagraph(node, ctx) %}
+{% call blockShell(node, ctx, "block-paragraph") %}
+<p>{{ renderRuns(node.runs) }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro renderLeaf(node, ctx, cssClass) %}
+{% call blockShell(node, ctx, cssClass) %}
+<p>{{ renderRuns(node.runs) }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro renderItem(node, ctx) %}
+{% call blockShell(node, ctx, "block-item", "li") %}
+<span class="item-num">{{ node.num }}</span>
+<span class="item-text">{{ renderRuns(node.runs) }}</span>
+{% for child in node.children %}{% if child.kind == "list" %}{{ renderList(child, ctx) }}{% endif %}{% endfor %}
+{% endcall %}
+{% endmacro %}
+
+{% macro renderList(node, ctx) %}
+<ol class="block-list" id="{{ node.subId }}">
+  {% for item in node.children %}{{ renderItem(item, ctx) }}{% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro renderArticle(node, ctx) %}
+{% call blockShell(node, ctx, "block-article", "section") %}
+<p class="article-num">{{ node.num }}</p>
+<div class="article-body">
+  {% for child in node.children %}
+    {% if child.kind == "paragraph" %}{{ renderParagraph(child, ctx) }}
+    {% elif child.kind == "list" %}{{ renderList(child, ctx) }}
+    {% endif %}
+  {% endfor %}
+</div>
+{% endcall %}
+{% endmacro %}
+
+{% macro renderHier(node, ctx) %}
+<section class="hier hier-{{ node.level }}" id="{{ node.subId }}">
+  <h2 class="hier-heading">{{ node.num }}{% if node.heading %} — {{ node.heading }}{% endif %}</h2>
+  {% for child in node.children %}
+    {% if child.kind == "hier" %}{{ renderHier(child, ctx) }}
+    {% elif child.kind == "article" %}{{ renderArticle(child, ctx) }}
+    {% endif %}
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro renderPreambleChild(node, ctx) %}
+  {% if node.kind == "citations" %}
+    <div class="citations">{% for c in node.children %}{{ renderLeaf(c, ctx, "block-citation") }}{% endfor %}</div>
+  {% elif node.kind == "recitals" %}
+    <div class="recitals">{% for r in node.children %}{{ renderLeaf(r, ctx, "block-recital") }}{% endfor %}</div>
+  {% elif node.kind == "formula" %}
+    <p class="formula formula-{{ node.name }}">{{ renderRuns(node.runs) }}</p>
+  {% elif node.kind == "block" %}
+    <p class="narrative narrative-{{ node.name }}">{{ renderRuns(node.runs) }}</p>
+  {% endif %}
+{% endmacro %}
+
+{% macro renderConclusions(conclusions, ctx) %}
+{% if conclusions.closing %}<p class="narrative narrative-closing">{{ renderRuns(conclusions.closing.runs) }}</p>{% endif %}
+{% if conclusions.signatures %}
+<div class="signatures">
+  {% for s in conclusions.signatures.children %}{{ renderLeaf(s, ctx, "block-signature") }}{% endfor %}
+</div>
+{% endif %}
+{% endmacro %}

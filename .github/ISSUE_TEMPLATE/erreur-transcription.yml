@@ -8,6 +8,12 @@ body:
     attributes:
       label: Document
       description: Le slug du document concerné (dossier sous documents/).
+      # Menu à jour manuelle, choisi volontairement plutôt qu'un champ
+      # libre : ajoutez le slug ici quand un document est publié sur le
+      # site (voir site/README.md, "Documents publiés"). Le site
+      # pré-remplit toujours la bonne valeur via l'URL du bouton
+      # "Signaler une erreur" ; ce menu sert surtout à quelqu'un qui
+      # ouvre une issue sans passer par le site.
       options:
         - 2026-06-02-decret-etat-urgence
         - autre (précisez dans la description ci-dessous)

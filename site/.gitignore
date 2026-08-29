@@ -1,0 +1,8 @@
+node_modules
+_site
+.cache
+
+# Share-card PNGs are regenerated on every build (see cards/generate-cards.mjs
+# and README.md) -- never committed, so the repo doesn't accumulate binary
+# diffs every time a document's text changes.
+src/assets/cards/

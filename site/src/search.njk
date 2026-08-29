@@ -1,0 +1,14 @@
+---
+permalink: /search/
+layout: layouts/base.njk
+title: Recherche
+---
+<h1>Recherche</h1>
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+<div id="search"></div>
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+  });
+</script>

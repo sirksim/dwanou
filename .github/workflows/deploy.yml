@@ -1,0 +1,49 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the pipeline
+        run: pip install -e .
+
+      # Real documents never commit output.xml/eids.lock (see
+      # documents/README.md) -- the site always rebuilds fresh from
+      # transcription.txt + meta.yaml rather than trusting a possibly
+      # stale copy. site/scripts/build-documents.mjs holds the hand-
+      # maintained list of which documents to build.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install site dependencies
+        working-directory: site
+        run: bun install --frozen-lockfile
+
+      - name: Build the site
+        working-directory: site
+        env:
+          SITE_COMMIT_SHA: ${{ github.sha }}
+        run: bun run build
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: dwanou
+          directory: site/_site
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}

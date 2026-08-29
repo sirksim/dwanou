@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Dwa Nou" }}</title>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="site-title">Dwa Nou</a>
+    <nav class="site-nav">
+      <a href="/documents/">Textes</a>
+      <a href="/search/">Recherche</a>
+    </nav>
+  </header>
+  <main data-pagefind-body>
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <p>
+      Dwa Nou — transcription non officielle, ne fait pas foi ; vérifiez
+      toujours contre le scan original et Le Moniteur.
+      <a href="https://github.com/{{ site.repo }}">Code source</a>.
+    </p>
+  </footer>
+  <script defer src="/assets/js/blocks.js"></script>
+</body>
+</html>
