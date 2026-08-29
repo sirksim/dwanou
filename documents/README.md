@@ -3,7 +3,7 @@
 Chaque sous-dossier ici est un document réel travaillé par le
 pipeline : `source.pdf`, puis `transcription.txt` et `meta.yaml`
 (produits par `parsepdf`), puis `eids.lock` et `output.xml` une fois
-`build` lancé.
+`build` lancé. Seul `exemple-decret/` fait exception — voir plus bas.
 
 ## Nom du dossier
 
@@ -37,6 +37,19 @@ désigner tout autre chose que la date de publication de ce document-là
 (par exemple la date d'un décret *antérieur* que celui-ci abroge ou
 révise). Le dossier reste sans date/type tant que `parsepdf` puis une
 lecture réelle du scan ne les ont pas confirmés.
+
+## Exemple de référence
+
+`exemple-decret/` n'est pas un document réel : c'est un décret
+entièrement inventé (pas de scan, texte écrit directement) dont le
+`meta.yaml` est intégralement complété — sans aucun `TODO` — et dont
+`output.xml`/`eids.lock` sont déjà commités, tels que produits par
+`build`. C'est la référence à consulter en premier pour voir à quoi
+ressemble un `meta.yaml` fini et un dossier mené jusqu'au bout du
+pipeline ; voir `exemple-decret/README.md` pour le détail. C'est aussi
+pour ça que son nom ne suit pas la convention
+`AAAA-MM-JJ-<type>-<slug>/` ci-dessus : n'ayant jamais été publié, il
+n'a pas de vraie date de gazette à encoder.
 
 ## Document de référence
 
