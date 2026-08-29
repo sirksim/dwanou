@@ -1,0 +1,58 @@
+RÉPUBLIQUE D'HAÏTI
+
+DÉCRET EXEMPLE PORTANT ILLUSTRATION DU FORMAT DE TRANSCRIPTION
+
+LE CONSEIL DES MINISTRES
+
+Vu les articles 136, 139 et 140 de la Constitution ;
+Vu le décret du 10 janvier 2020 sur l'organisation administrative ;
+
+Considérant qu'il est utile de disposer d'un exemple complet, du scan
+jusqu'au XML, pour montrer à quoi ressemble un dossier terminé ;
+Considérant que ce texte est entièrement fictif et ne doit jamais être
+cité comme une source de droit ;
+
+Sur le rapport du Ministre de la Justice ;
+
+Et après délibération,
+
+DÉCRÈTE :
+
+TITRE PREMIER
+DISPOSITIONS GÉNÉRALES
+
+CHAPITRE I
+DU CHAMP D'APPLICATION
+
+Article 1er.- Le présent décret sert uniquement d'exemple de référence
+pour le pipeline de transcription et n'a aucune valeur légale.
+
+Article 2.- Les catégories suivantes illustrent l'imbrication des
+listes :
+
+1° les décrets ;
+2° les lois, à savoir :
+a) les lois ordinaires ;
+b) les lois organiques ;
+3° les arrêtés [[*peut-être « ministériels »*]].
+
+Toutefois, les dispositions ci-dessus ne s'appliquent à aucun cas réel,
+puisque ce document entier est un exemple.
+
+Article 2.1.- Un sous-article comme celui-ci illustre le cas d'un
+article inséré après coup entre deux articles existants, numéroté par
+décimale plutôt que renuméroté.
+
+CHAPITRE II
+DISPOSITIONS DIVERSES
+
+Article 3.- Un cas particulier est prévu à cet effet, sans autre
+précision utile ici.
+
+Donné à Port-au-Prince, le 15 janvier 2024, an 221e de l'Indépendance.
+
+Le Premier Ministre,
+Jean Exemple
+
+Le Ministre de la Justice,
+Marie Exemple

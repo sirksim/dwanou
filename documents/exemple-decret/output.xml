@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:dwanou="https://dwanou.ht/ns/1.0">
+  <act name="decret" contains="originalVersion">
+    <meta>
+      <identification source="#dwanou">
+        <FRBRWork>
+          <FRBRthis value="/akn/ht/decret/2024-01-15/exemple/main"/>
+          <FRBRuri value="/akn/ht/decret/2024-01-15/exemple"/>
+          <FRBRdate date="2024-01-15" name="Generation"/>
+          <FRBRauthor href="/ontology/organization/gouvernement-haiti"/>
+          <FRBRcountry value="ht"/>
+        </FRBRWork>
+        <FRBRExpression>
+          <FRBRthis value="/akn/ht/decret/2024-01-15/exemple/fra@/main"/>
+          <FRBRuri value="/akn/ht/decret/2024-01-15/exemple/fra@"/>
+          <FRBRdate date="2024-01-15" name="Publication"/>
+          <FRBRauthor href="/ontology/organization/gouvernement-haiti"/>
+          <FRBRlanguage language="fra"/>
+        </FRBRExpression>
+        <FRBRManifestation>
+          <FRBRthis value="/akn/ht/decret/2024-01-15/exemple/fra@/main.xml"/>
+          <FRBRuri value="/akn/ht/decret/2024-01-15/exemple/fra@.xml"/>
+          <FRBRdate date="2024-01-20" name="Generation"/>
+          <FRBRauthor href="/ontology/organization/dwanou"/>
+        </FRBRManifestation>
+      </identification>
+      <publication date="2024-01-15" name="gazette" showAs="Le Moniteur" number="Spécial N° 1-A"/>
+      <proprietary source="#dwanou">
+        <dwanou:transcription status="transcrite" by="Exemple Dupont" date="2024-01-20"/>
+        <dwanou:source url="n/a (document synthétique, sans scan source)" sha256="n/a (document synthétique, sans scan source)"/>
+        <dwanou:illegibleCount>1</dwanou:illegibleCount>
+        <dwanou:disclaimer>Transcription produite par Dwa Nou ; ne fait pas foi. Vérifiez toujours contre le scan original et Le Moniteur.</dwanou:disclaimer>
+      </proprietary>
+    </meta>
+    <preface>
+      <longTitle eId="preface__longtitle">
+        <p>RÉPUBLIQUE D'HAÏTI DÉCRET EXEMPLE PORTANT ILLUSTRATION DU FORMAT DE TRANSCRIPTION</p>
+      </longTitle>
+    </preface>
+    <preamble>
+      <citations eId="cits_1">
+        <citation eId="cits_1__cit_1">
+          <p>Vu les articles 136, 139 et 140 de la Constitution ;</p>
+        </citation>
+        <citation eId="cits_1__cit_2">
+          <p>Vu le décret du 10 janvier 2020 sur l'organisation administrative ;</p>
+        </citation>
+      </citations>
+      <recitals eId="recs_1">
+        <recital eId="recs_1__rec_1">
+          <p>Considérant qu'il est utile de disposer d'un exemple complet, du scan jusqu'au XML, pour montrer à quoi ressemble un dossier terminé ;</p>
+        </recital>
+        <recital eId="recs_1__rec_2">
+          <p>Considérant que ce texte est entièrement fictif et ne doit jamais être cité comme une source de droit ;</p>
+        </recital>
+      </recitals>
+      <formula name="enactingAuthority" eId="formula_enactingAuthority">
+        <p>LE CONSEIL DES MINISTRES</p>
+      </formula>
+      <block name="rapport">Sur le rapport du Ministre de la Justice ;</block>
+      <block name="deliberation">Et après délibération,</block>
+      <formula name="enactingFormula" eId="formula_enactingFormula">
+        <p>DÉCRÈTE :</p>
+      </formula>
+    </preamble>
+    <body>
+      <title eId="tit_1">
+        <num>TITRE PREMIER</num>
+        <heading>DISPOSITIONS GÉNÉRALES</heading>
+        <chapter eId="tit_1__chp_I">
+          <num>CHAPITRE I</num>
+          <heading>DU CHAMP D'APPLICATION</heading>
+          <article eId="tit_1__chp_I__art_1">
+            <num>Article 1er.-</num>
+            <content eId="tit_1__chp_I__art_1__content">
+              <p>Le présent décret sert uniquement d'exemple de référence</p>
+              <p>pour le pipeline de transcription et n'a aucune valeur légale.</p>
+            </content>
+          </article>
+          <article eId="tit_1__chp_I__art_2">
+            <num>Article 2.-</num>
+            <content eId="tit_1__chp_I__art_2__content">
+              <p>Les catégories suivantes illustrent l'imbrication des</p>
+              <p>listes :</p>
+              <blockList eId="tit_1__chp_I__art_2__list_1">
+                <item eId="tit_1__chp_I__art_2__list_1__item_1">
+                  <num>1°</num>
+                  <p>les décrets ;</p>
+                </item>
+                <item eId="tit_1__chp_I__art_2__list_1__item_2">
+                  <num>2°</num>
+                  <p>les lois, à savoir :</p>
+                  <blockList eId="tit_1__chp_I__art_2__list_1__item_2__list_1">
+                    <item eId="tit_1__chp_I__art_2__list_1__item_2__list_1__item_1">
+                      <num>a)</num>
+                      <p>les lois ordinaires ;</p>
+                    </item>
+                    <item eId="tit_1__chp_I__art_2__list_1__item_2__list_1__item_2">
+                      <num>b)</num>
+                      <p>les lois organiques ;</p>
+                    </item>
+                  </blockList>
+                </item>
+                <item eId="tit_1__chp_I__art_2__list_1__item_3">
+                  <num>3°</num>
+                  <p>les arrêtés <inline name="illisible">peut-être « ministériels »</inline>.</p>
+                </item>
+              </blockList>
+              <p>Toutefois, les dispositions ci-dessus ne s'appliquent à aucun cas réel, puisque ce document entier est un exemple.</p>
+            </content>
+          </article>
+          <article eId="tit_1__chp_I__art_2_1">
+            <num>Article 2.1.-</num>
+            <content eId="tit_1__chp_I__art_2_1__content">
+              <p>Un sous-article comme celui-ci illustre le cas d'un</p>
+              <p>article inséré après coup entre deux articles existants, numéroté par décimale plutôt que renuméroté.</p>
+            </content>
+          </article>
+        </chapter>
+        <chapter eId="tit_1__chp_II">
+          <num>CHAPITRE II</num>
+          <heading>DISPOSITIONS DIVERSES</heading>
+          <article eId="tit_1__chp_II__art_3">
+            <num>Article 3.-</num>
+            <content eId="tit_1__chp_II__art_3__content">
+              <p>Un cas particulier est prévu à cet effet, sans autre</p>
+              <p>précision utile ici.</p>
+            </content>
+          </article>
+        </chapter>
+      </title>
+    </body>
+    <conclusions>
+      <block name="closing">Donné à Port-au-Prince, le 15 janvier 2024, an 221e de l'Indépendance.</block>
+      <container name="signatures" eId="signatures_1">
+        <container name="signature" eId="signatures_1__sig_1">
+          <p>Le Premier Ministre, Jean Exemple</p>
+        </container>
+        <container name="signature" eId="signatures_1__sig_2">
+          <p>Le Ministre de la Justice, Marie Exemple</p>
+        </container>
+      </container>
+    </conclusions>
+  </act>
+</akomaNtoso>

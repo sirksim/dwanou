@@ -1,0 +1,49 @@
+# Exemple de meta.yaml entièrement complété -- voir documents/exemple-decret/README.md.
+# Un vrai meta.yaml ne contient pas ces commentaires ; ils ne sont là que pour
+# expliquer chaque champ à titre de référence.
+
+# `slug`, `type` et `date` forment ensemble l'URI FRBR
+# (/akn/ht/<type>/<date>/<slug>) et, collés par des tirets dans cet ordre,
+# le nom du dossier documents/AAAA-MM-JJ-<type>-<slug>/ -- voir
+# documents/README.md. Ici le dossier s'appelle exemple-decret/ plutôt que
+# 2024-01-15-decret-exemple/ précisément pour qu'on le distingue d'un vrai
+# document au premier coup d'œil.
+slug: exemple
+type: decret
+date: 2024-01-15
+
+gazette:
+  name: Le Moniteur
+  issue: "Spécial N° 1-A"
+  # Pas l'année civile (déjà `date` ci-dessous, ni celle de `gazette.date`) :
+  # le compte d'années depuis l'Indépendance tel qu'imprimé sur Le Moniteur
+  # et repris dans la formule de clôture ("an 221e de l'Indépendance").
+  annee_independance: 221
+  date: 2024-01-15
+
+source:
+  # Pas de source.pdf dans ce dossier : le texte a été inventé directement
+  # dans transcription.txt plutôt que scanné. Pour un vrai document, `url`
+  # pointe vers le PDF d'origine et `sha256` est le hash de ce fichier
+  # (calculé automatiquement par `parsepdf`, jamais à la main).
+  url: "n/a (document synthétique, sans scan source)"
+  sha256: "n/a (document synthétique, sans scan source)"
+  pages: 1
+
+transcription:
+  # `verifiee` : un second humain a confirmé la transcription contre le
+  # scan. Impossible ici (il n'y a pas de scan à confirmer), mais c'est le
+  # statut à viser pour un vrai document une fois la relecture terminée.
+  # Notez qu'un `[[*...*]]` restant plafonnerait ce statut à `transcrite` --
+  # celui laissé dans l'Article 2 ci-dessous est volontaire, pour montrer
+  # la syntaxe, donc ce dossier reste en pratique à `transcrite`.
+  status: transcrite
+  by: Exemple Dupont
+  date: 2024-01-20
+
+# `eid_aliases` ne s'applique qu'après un premier build, quand un eId change
+# de forme suite à une correction du parseur -- il n'y en a donc aucun ici.
+# Exemple de syntaxe (voir README.md à la racine, section « eIds et
+# stabilité ») :
+#   eid_aliases:
+#     art_4__p_2: art_4__list_1__item_1
