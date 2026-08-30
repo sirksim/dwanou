@@ -84,6 +84,22 @@ a {
     margin-left: 1rem;
     text-decoration: none;
 }
+.theme-toggle {
+    margin-left: 1rem;
+    font: inherit;
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--fg);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background: var(--surface);
+}
 
 main {
     max-width: 46rem;

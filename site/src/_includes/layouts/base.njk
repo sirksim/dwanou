@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title or "Dwa Nou" }}</title>
+  {#- Blocking and inline, not deferred: this has to run before first
+     paint, or the page flashes the system theme before switching to
+     the visitor's stored preference. site.css's [data-theme] rules
+     are what actually apply the colors; absent a stored preference,
+     `prefers-color-scheme` alone still governs, matching auto. #}
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") document.documentElement.dataset.theme = stored;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -12,6 +25,7 @@
     <nav class="site-nav">
       <a href="/documents/">Textes</a>
       <a href="/search/">Recherche</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Mode sombre</button>
     </nav>
   </header>
   <main data-pagefind-body>
@@ -25,5 +39,6 @@
     </p>
   </footer>
   <script defer src="/assets/js/blocks.js"></script>
+  <script defer src="/assets/js/theme-toggle.js"></script>
 </body>
 </html>
