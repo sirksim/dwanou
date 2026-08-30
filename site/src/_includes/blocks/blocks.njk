@@ -46,17 +46,17 @@
    `command`/`commandfor` on the trigger button) rather than a hand-rolled
    show/hide -- the browser handles opening, light-dismiss on an outside
    click, and Escape-to-close entirely on its own, and a popover renders
-   in the top layer, so there's nothing to reflow. `--menu-anchor` (CSS
-   anchor positioning, see site.css) ties the popover to its own trigger
-   button so it opens right next to it regardless of where either one
-   sits on the page. `menuPosition` is "bottom" (default -- the trigger
-   sits in the block's own bottom-right corner, right next to its own
-   short text) or "top" (articles only -- a long article's own action
-   menu would otherwise end up below dozens of paragraphs/list items,
-   practically undiscoverable, so it sits next to the article number
-   instead; see renderArticle). #}
+   in the top layer, so there's nothing to reflow. CSS anchor positioning
+   ties the popover to its own trigger button (see site.css's
+   `anchor-scope` for how every block reuses the same anchor-name
+   without them colliding -- nothing dynamic needed here). `menuPosition`
+   is "bottom" (default -- the trigger sits in the block's own
+   bottom-right corner, right next to its own short text) or "top"
+   (articles only -- a long article's own action menu would otherwise
+   end up below dozens of paragraphs/list items, practically
+   undiscoverable, so it sits next to the article number instead; see
+   renderArticle). #}
 <{{ tag }} class="block {{ cssClass }} menu-{{ menuPosition }}" id="{{ node.subId }}" data-block
-    style="--menu-anchor: --anchor-{{ node.subId }};"
     data-subid="{{ node.subId }}"
     data-citation="{{ node.label }} — {{ ctx.docLabel }}"
     data-text="{{ node.text }}"

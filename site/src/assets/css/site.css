@@ -113,6 +113,15 @@ main {
 
 .block {
     position: relative;
+    /* Re-scopes --menu-trigger (see below) to this specific block: a
+       nested block (a list item's own .block sits inside its article's)
+       gets its own independent binding of that name to its own trigger,
+       rather than every popover on the page racing to resolve the same
+       literal anchor-name against whichever trigger happens to declare
+       it first/nearest. This is what lets every block reuse one static
+       anchor-name instead of each needing a distinct one generated
+       per-instance. */
+    anchor-scope: --menu-trigger;
 }
 .block-article {
     margin: 2rem 0;
@@ -160,15 +169,18 @@ main {
    layer, so there is nothing for it to reflow.
 
    CSS anchor positioning (`anchor-name`/`position-anchor`/`anchor()`)
-   ties the popover to its own trigger button via the `--menu-anchor`
-   custom property each block sets inline (a plain `position: absolute`
-   inside `.block` wouldn't reach it once it's promoted to the top
-   layer). The first attempt at this only set `top`/`right` and left
-   `left`/`bottom` unset -- but a popover's UA stylesheet default still
-   contributes its own `left`/`bottom` even then, silently overriding the
-   `anchor()` values `getComputedStyle` reported back as resolved.
-   Setting all four sides explicitly (the unused two to `auto`) is what
-   actually makes the anchored position win.
+   ties the popover to its own trigger button (a plain `position:
+   absolute` inside `.block` wouldn't reach it once it's promoted to the
+   top layer). Every trigger declares the same literal `--menu-trigger`
+   name -- `.block`'s `anchor-scope` (above) is what keeps each one
+   bound to its own popover instead of colliding, so nothing here needs
+   a per-instance identifier.
+
+   Setting all four inset sides explicitly (the two not being used to
+   `auto`) is required: a popover's UA stylesheet default otherwise
+   still contributes its own `left`/`bottom` even when only `top`/
+   `right` are set, silently overriding the `anchor()` values
+   `getComputedStyle` reports back as resolved.
 
    `.menu-top` (articles only, see renderArticle) positions next to the
    article number instead of the block's bottom-right corner: a long
@@ -176,7 +188,7 @@ main {
    items would be practically undiscoverable there. */
 
 .block-menu-trigger {
-    anchor-name: var(--menu-anchor);
+    anchor-name: --menu-trigger;
     position: absolute;
     border: none;
     background: none;
@@ -205,7 +217,7 @@ main {
 
 .block-meta {
     position: fixed;
-    position-anchor: var(--menu-anchor);
+    position-anchor: --menu-trigger;
     margin: 0;
     background: var(--bg);
     border: 1px solid var(--border);
