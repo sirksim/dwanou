@@ -65,8 +65,8 @@
     data-status="{{ ctx.status }}"
     data-qr="{{ node.qrDataUrl }}">
   <div class="block-body">{{ caller() }}</div>
-  <button type="button" class="block-menu-trigger" command="toggle-popover" commandfor="{{ menuId }}" aria-label="Actions pour ce passage">⋮</button>
-  <div class="block-meta" id="{{ menuId }}" popover>
+  <button type="button" class="block-menu-trigger" command="toggle-popover" commandfor="{{ menuId }}" aria-label="Actions pour ce passage" data-pagefind-ignore>⋮</button>
+  <div class="block-meta" id="{{ menuId }}" popover data-pagefind-ignore>
     {{ statusPill(ctx.status) }}
     {{ blockActions(node, ctx) }}
   </div>

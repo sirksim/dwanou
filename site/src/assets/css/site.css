@@ -53,10 +53,11 @@
 
 * {
     box-sizing: border-box;
+    padding: 0;
+    margin: 0;
 }
 
 body {
-    margin: 0;
     font-family: Georgia, "Times New Roman", serif;
     color: var(--fg);
     background: var(--bg);
@@ -379,6 +380,64 @@ main {
 }
 .colophon dd {
     margin: 0;
+}
+
+/* --- search --------------------------------------------------------- */
+
+.search-input {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    font: inherit;
+    font-family: system-ui, sans-serif;
+    font-size: 1rem;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.search-summary {
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0.75rem 0;
+}
+
+.search-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.search-result {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-result-title {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    color: var(--link);
+    text-decoration: none;
+    margin-bottom: 0.35rem;
+}
+
+.search-result-title:hover {
+    text-decoration: underline;
+}
+
+.search-result-excerpt {
+    margin: 0;
+    color: var(--muted);
+}
+
+.search-result-excerpt mark {
+    background: none;
+    color: var(--fg);
+    font-weight: bold;
 }
 
 .document-list {
