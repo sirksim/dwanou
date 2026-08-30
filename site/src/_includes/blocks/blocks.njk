@@ -34,6 +34,7 @@
 {% macro blockShell(node, ctx, cssClass, tag, menuPosition) %}
 {% set tag = tag or "div" %}
 {% set menuPosition = menuPosition or "bottom" %}
+{% set menuId = node.subId ~ "-menu" %}
 {#- Everything card.js needs to build a "share as image" card client-side
    lives in these data-* attributes -- it never re-parses the AKN XML, it
    just reads what's already been server-rendered here. `node.qrDataUrl`
@@ -41,16 +42,19 @@
    an async filter used inside a macro that also uses `caller()` (this one
    does both) doesn't compose in Nunjucks.
 
-   The actions live behind a small "⋮" trigger, absolutely positioned so
-   opening/closing it never reflows surrounding text -- a device with a
-   real hover input also gets it on :hover/:focus-within for free (CSS
-   only, see site.css), but the trigger+click path is what makes it work
-   on touch too. `menuPosition` is "bottom" (default -- the trigger sits
-   in the block's own bottom-right corner, right next to its own short
-   text) or "top" (articles only -- a long article's own action menu
-   would otherwise end up below dozens of paragraphs/list items,
-   practically undiscoverable, so it sits next to the article number
-   instead; see renderArticle). #}
+   The actions live in a native popover (`popover` on `.block-meta`,
+   `command`/`commandfor` on the trigger button) rather than a hand-rolled
+   show/hide -- the browser handles opening, light-dismiss on an outside
+   click, and Escape-to-close entirely on its own, and a popover renders
+   in the top layer, so there's nothing to reflow. blocks.js positions it
+   next to its own trigger button on the popover's native `toggle` event
+   (see site.css for why that's JS rather than CSS anchor positioning).
+   `menuPosition` is "bottom" (default -- the trigger sits in the block's
+   own bottom-right corner, right next to its own short text) or "top"
+   (articles only -- a long article's own action menu would otherwise
+   end up below dozens of paragraphs/list items, practically
+   undiscoverable, so it sits next to the article number instead; see
+   renderArticle). #}
 <{{ tag }} class="block {{ cssClass }} menu-{{ menuPosition }}" id="{{ node.subId }}" data-block
     data-subid="{{ node.subId }}"
     data-citation="{{ node.label }} — {{ ctx.docLabel }}"
@@ -60,8 +64,8 @@
     data-status="{{ ctx.status }}"
     data-qr="{{ node.qrDataUrl }}">
   <div class="block-body">{{ caller() }}</div>
-  <button type="button" class="block-menu-trigger" aria-label="Actions pour ce passage" aria-haspopup="true" aria-expanded="false">⋮</button>
-  <div class="block-meta">
+  <button type="button" class="block-menu-trigger" command="toggle-popover" commandfor="{{ menuId }}" aria-label="Actions pour ce passage">⋮</button>
+  <div class="block-meta" id="{{ menuId }}" popover>
     {{ statusPill(ctx.status) }}
     {{ blockActions(node, ctx) }}
   </div>

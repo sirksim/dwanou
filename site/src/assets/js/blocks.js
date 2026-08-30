@@ -1,12 +1,19 @@
-// Two things need JS here, both kept as delegated listeners on <body> (not
-// one per block) so this stays minimal regardless of how many blocks a
-// document renders:
+// Two things need JS here, both kept as delegated listeners (not one per
+// block) so this stays minimal regardless of how many blocks a document
+// renders:
 //  1. Copy / share-as-image -- the Clipboard API and the client-side card
 //     generator (site/src/assets/js/card.js, lazy-loaded on first use) have
 //     no HTML-only equivalent.
-//  2. Opening/closing a block's "⋮" actions popover on a click (a device
-//     with a real hover input also gets it on hover/focus for free, pure
-//     CSS, no JS involved -- see site.css's `@media (hover: hover)` rule).
+//  2. Positioning a block's "⋮" actions popover next to its own trigger
+//     once it opens. Opening/closing/dismissing the popover itself is NOT
+//     handled here -- `.block-meta` is a native `popover`, invoked by the
+//     trigger's `command="toggle-popover"` (see blocks.njk); the browser
+//     owns all of that (including light-dismiss and Escape) on its own.
+//     Only *where it appears* needs a hand, since CSS anchor positioning
+//     didn't hold up in practice (see site.css) -- the popover's own
+//     native `toggle` event fires right after it opens, with the real
+//     element already laid out, so its size can just be measured directly
+//     instead of predicted.
 (function () {
   function flash(button, label, revertDelay) {
     var original = button.textContent;
@@ -47,6 +54,45 @@
     return realFetch(input, init);
   };
 
+  // Popovers' `toggle` event does not bubble (same as <details>'s), so a
+  // plain listener on <body> would never see it -- a capture-phase
+  // listener on `document` does, since capturing intercepts the event on
+  // its way down to the target regardless of whether it bubbles back up.
+  document.addEventListener(
+    "toggle",
+    function (event) {
+      var popover = event.target;
+      if (!popover.classList || !popover.classList.contains("block-meta")) return;
+      if (event.newState !== "open") return;
+
+      var block = popover.closest("[data-block]");
+      var trigger = block && block.querySelector(":scope > .block-menu-trigger");
+      if (!trigger) return;
+
+      var triggerRect = trigger.getBoundingClientRect();
+      var gap = 4;
+      // Explicit "auto" (not "", which just removes the inline
+      // declaration) on the two sides not being positioned -- popovers'
+      // UA stylesheet default otherwise still contributes its own
+      // left/bottom of 0, which an *absent* inline declaration doesn't
+      // outrank, leaving `right`/`top` silently ignored.
+      popover.style.left = "auto";
+      popover.style.right = window.innerWidth - triggerRect.right + "px";
+      if (block.classList.contains("menu-top")) {
+        // Article menus: trigger sits at the block's own top-right, so
+        // the popover opens downward, right below it.
+        popover.style.top = triggerRect.bottom + gap + "px";
+        popover.style.bottom = "auto";
+      } else {
+        // Leaf blocks: trigger sits at the block's own bottom-right, so
+        // the popover opens upward, right above it.
+        popover.style.top = "auto";
+        popover.style.bottom = window.innerHeight - triggerRect.top + gap + "px";
+      }
+    },
+    true
+  );
+
   var shareBlockAsImage = null;
   function loadCardModule() {
     if (!shareBlockAsImage) {
@@ -57,44 +103,9 @@
     return shareBlockAsImage;
   }
 
-  // --- "⋮" popover ---------------------------------------------------------
-
-  function closeAllMenus() {
-    var open = document.querySelectorAll(".block.menu-open");
-    for (var i = 0; i < open.length; i++) {
-      open[i].classList.remove("menu-open");
-      var trigger = open[i].querySelector(".block-menu-trigger");
-      if (trigger) trigger.setAttribute("aria-expanded", "false");
-    }
-  }
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeAllMenus();
-  });
-
   document.body.addEventListener("click", function (event) {
-    var trigger = event.target.closest(".block-menu-trigger");
-    if (trigger) {
-      event.preventDefault();
-      event.stopPropagation();
-      var block = trigger.closest("[data-block]");
-      if (!block) return;
-      var wasOpen = block.classList.contains("menu-open");
-      closeAllMenus();
-      if (!wasOpen) {
-        block.classList.add("menu-open");
-        trigger.setAttribute("aria-expanded", "true");
-      }
-      return;
-    }
-
     var actionEl = event.target.closest("[data-action]");
-    if (!actionEl) {
-      // A click anywhere else -- outside any popover -- closes whichever
-      // one happens to be open.
-      if (!event.target.closest(".block-meta")) closeAllMenus();
-      return;
-    }
+    if (!actionEl) return;
     var action = actionEl.dataset.action;
     var block = actionEl.closest("[data-block]");
     if (!block) return;

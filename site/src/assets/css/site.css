@@ -152,18 +152,26 @@ main {
     cursor: help;
 }
 
-/* --- block actions: a "⋮" trigger opening a small popover ---------------
-   Both are always `position: absolute`, so opening/closing one never
-   reflows surrounding text -- a plain display:none/flex toggle on an
-   in-flow row used to shove everything below it up and down. A device
-   with a real hover input reveals the popover on hovering (or
-   keyboard-focusing) *the trigger itself* -- never the whole block, or
-   just reading the block's own text would keep popping it open.
-   Everyone else (touch, keyboard activation, or just clicking) uses the
-   trigger's click, toggled by blocks.js.
+/* --- block actions: a "⋮" trigger opening a native popover --------------
+   `.block-meta` is a real `popover` (see blocks.njk), invoked by the
+   trigger's `command="toggle-popover"` -- the browser owns opening it,
+   light-dismissing it on an outside click, and closing it on Escape;
+   none of that is hand-rolled JS here. A popover renders in the top
+   layer, so there is nothing for it to reflow.
 
-   `.menu-top` (articles only, see renderArticle) anchors both next to
-   the article number instead of the block's bottom-right corner: a long
+   Tried CSS anchor positioning (`anchor-name`/`position-anchor`/
+   `anchor()`) here first, since it's the declarative match for "tie a
+   popover to its own trigger button" -- but even where `CSS.supports()`
+   reports it, the browser's own overflow-avoidance silently picked a
+   different final position than the `anchor()` values it reported back
+   via getComputedStyle, so the popover rendered nowhere near its
+   trigger. blocks.js positions it explicitly instead, from the
+   trigger's own `getBoundingClientRect()` on the popover's native
+   `toggle` event -- a few lines of well-understood JS beats a spec
+   feature that doesn't behave predictably in practice yet.
+
+   `.menu-top` (articles only, see renderArticle) positions next to the
+   article number instead of the block's bottom-right corner: a long
    article's own action menu living below dozens of paragraphs/list
    items would be practically undiscoverable there. */
 
@@ -195,11 +203,8 @@ main {
 }
 
 .block-meta {
-    display: none;
-    position: absolute;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+    position: fixed;
+    margin: 0;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 0.5rem;
@@ -209,33 +214,17 @@ main {
     font-size: 0.8rem;
     color: var(--muted);
     white-space: nowrap;
-    z-index: 20;
 }
-.menu-bottom > .block-meta {
-    right: 0;
-    bottom: 100%;
-    margin-bottom: 0.3rem;
-}
-.menu-top > .block-meta {
-    right: 0;
-    top: 1.8rem;
-}
-
-@media (hover: hover) {
-    /* Scoped to the trigger itself (and the popover, once the pointer has
-       moved onto it) -- not `.block:hover`, which would pop the menu open
-       just from hovering the block's own text while reading it. */
-    .block-menu-trigger:hover ~ .block-meta,
-    .block-menu-trigger:focus ~ .block-meta,
-    .block-meta:hover,
-    .block-meta:focus-within {
-        display: flex;
-    }
-}
-.block.menu-open > .block-meta {
+/* The UA stylesheet already hides a popover until it's opened; scoping
+   `display` to :popover-open (rather than setting it unconditionally)
+   keeps that hiding in force. top/right/bottom are set inline by
+   blocks.js once it knows the trigger's real position -- see there. */
+.block-meta:popover-open {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
 }
-
 .block-actions {
     display: flex;
     flex-direction: column;
