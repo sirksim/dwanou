@@ -4,11 +4,8 @@ layout: layouts/base.njk
 title: Recherche
 ---
 <h1>Recherche</h1>
-<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
-<div id="search"></div>
-<script src="/pagefind/pagefind-ui.js"></script>
-<script>
-  window.addEventListener("DOMContentLoaded", function () {
-    new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
-  });
-</script>
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<pagefind-input placeholder="Rechercher..."></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results show-images="false"></pagefind-results>
+<script type="module" src="/pagefind/pagefind-component-ui.js"></script>
