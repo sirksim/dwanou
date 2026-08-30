@@ -269,6 +269,7 @@ function convertMeta(metaNode) {
   const source = child(proprietary, "source");
   const illegibleCount = child(proprietary, "illegibleCount");
   const disclaimer = child(proprietary, "disclaimer");
+  const colophon = child(proprietary, "colophon");
 
   return {
     uri: attrsOf(workDetail, "FRBRuri").value || null,
@@ -292,6 +293,12 @@ function convertMeta(metaNode) {
     source: source ? { url: source.attrs.url || null, sha256: source.attrs.sha256 || null } : null,
     illegibleCount: illegibleCount ? Number(plainTextOf(illegibleCount) || "0") : 0,
     disclaimer: disclaimer ? plainTextOf(disclaimer) : null,
+    colophon: colophon
+      ? children(colophon, "field").map((f) => {
+          const runs = runsFromChildren(f);
+          return { name: f.attrs.name, runs, text: textFromRuns(runs) };
+        })
+      : [],
   };
 }
 
@@ -316,6 +323,7 @@ export function parseAkn(xmlString) {
     type: act.attrs.name || "decret",
     meta: metaNode ? convertMeta(metaNode) : null,
     title: preface ? plainTextOf(child(preface, "longTitle")) : null,
+    masthead: preface ? children(preface, "block").map(convertPreambleChild) : [],
     preamble: preambleNode
       ? (preambleNode.children || []).filter((c) => c.tag).map(convertPreambleChild)
       : [],

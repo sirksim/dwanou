@@ -3,6 +3,37 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseAkn } from "../lib/akn-parser.js";
 
+const MASTHEAD_AND_COLOPHON_XML = `<?xml version="1.0" encoding="UTF-8"?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:dwanou="https://dwanou.ht/ns/1.0">
+  <act name="decret" contains="originalVersion">
+    <meta>
+      <identification source="#dwanou">
+        <FRBRWork><FRBRthis value="x"/><FRBRuri value="x"/><FRBRdate date="2026-01-01" name="Generation"/><FRBRauthor href="x"/><FRBRcountry value="ht"/></FRBRWork>
+        <FRBRExpression><FRBRthis value="x"/><FRBRuri value="x"/><FRBRdate date="2026-01-01" name="Publication"/><FRBRauthor href="x"/><FRBRlanguage language="fra"/></FRBRExpression>
+        <FRBRManifestation><FRBRthis value="x"/><FRBRuri value="x"/><FRBRdate date="2026-01-01" name="Generation"/><FRBRauthor href="x"/></FRBRManifestation>
+      </identification>
+      <publication date="2026-01-01" name="gazette" showAs="Le Moniteur" number="1"/>
+      <proprietary source="#dwanou">
+        <dwanou:transcription status="brute" by="" date=""/>
+        <dwanou:source url="" sha256=""/>
+        <dwanou:illegibleCount>0</dwanou:illegibleCount>
+        <dwanou:disclaimer>Disclaimer.</dwanou:disclaimer>
+        <dwanou:colophon>
+          <dwanou:field name="printer_statement">Presses Nationales d'Haïti</dwanou:field>
+          <dwanou:field name="print_run">850 exemplaires</dwanou:field>
+        </dwanou:colophon>
+      </proprietary>
+    </meta>
+    <preface>
+      <block name="tagline">Paraissant du Lundi au Vendredi</block>
+      <block name="motto">LIBERTÉ ÉGALITÉ FRATERNITÉ</block>
+      <longTitle eId="preface__longtitle"><p>DÉCRET EXEMPLE</p></longTitle>
+    </preface>
+    <preamble><formula name="enactingAuthority" eId="formula_enactingAuthority"><p>LE CONSEIL DES MINISTRES</p></formula></preamble>
+    <body/>
+  </act>
+</akomaNtoso>`;
+
 const FIXTURE_PATH = fileURLToPath(
   new URL("../../documents/exemple-decret/output.xml", import.meta.url)
 );
@@ -105,5 +136,29 @@ describe("parseAkn against documents/exemple-decret/output.xml", () => {
     const sigs = doc.conclusions.signatures;
     expect(sigs.children).toHaveLength(2);
     expect(sigs.children[0].text).toContain("Jean Exemple");
+  });
+
+  test("masthead/colophon are empty when the document has none", () => {
+    const doc = loadFixture();
+    expect(doc.masthead).toEqual([]);
+    expect(doc.meta.colophon).toEqual([]);
+  });
+});
+
+describe("parseAkn with a masthead and a colophon", () => {
+  test("preface blocks become masthead entries", () => {
+    const doc = parseAkn(MASTHEAD_AND_COLOPHON_XML);
+    expect(doc.masthead.map((m) => m.name)).toEqual(["tagline", "motto"]);
+    expect(doc.masthead[0].kind).toBe("block");
+    expect(doc.masthead[0].text).toBe("Paraissant du Lundi au Vendredi");
+    expect(doc.title).toBe("DÉCRET EXEMPLE");
+  });
+
+  test("dwanou:colophon fields are parsed onto meta.colophon", () => {
+    const doc = parseAkn(MASTHEAD_AND_COLOPHON_XML);
+    expect(doc.meta.colophon).toEqual([
+      { name: "printer_statement", runs: [{ type: "text", text: "Presses Nationales d'Haïti" }], text: "Presses Nationales d'Haïti" },
+      { name: "print_run", runs: [{ type: "text", text: "850 exemplaires" }], text: "850 exemplaires" },
+    ]);
   });
 });

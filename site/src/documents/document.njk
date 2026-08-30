@@ -16,6 +16,7 @@ eleventyComputed:
   docLabel: entry.doc.meta.publication.name ~ " — " ~ entry.doc.meta.publication.number
 } %}
 <header class="document-header">
+  {{ blocks.renderMasthead(entry.doc.masthead) }}
   <p class="document-kicker">{{ entry.doc.meta.publication.name }} — {{ entry.doc.meta.publication.number }} — {{ entry.doc.meta.publication.date }}</p>
   <h1 class="document-title">{{ entry.doc.title }}</h1>
   {{ blocks.statusBanner(entry.doc.meta.transcription) }}
@@ -37,3 +38,10 @@ eleventyComputed:
 <section class="conclusions">
   {{ blocks.renderConclusions(entry.doc.conclusions, ctx) }}
 </section>
+
+{% if entry.doc.meta.colophon.length %}
+<section class="colophon-section">
+  <h2>Informations sur l'impression</h2>
+  {{ blocks.renderColophon(entry.doc.meta.colophon) }}
+</section>
+{% endif %}
