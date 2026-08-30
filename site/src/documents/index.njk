@@ -1,0 +1,29 @@
+---
+permalink: /documents/
+layout: layouts/base.njk
+title: Textes publiés
+---
+<h1>Textes publiés</h1>
+<p>Chaque texte est transcrit d'un scan du Moniteur, article par article,
+avec un statut de relecture affiché en toutes lettres — voir la page de
+chaque texte.</p>
+<ul class="document-list">
+  {% for entry in documents %}
+    {% if entry.published %}
+    <li class="list-card">
+      <p class="doc-type">{{ entry.doc.type | docTypeLabel }}</p>
+      <h2 class="doc-title">
+        <a href="/documents/{{ entry.slug }}/">{{ entry.doc.title }}</a>
+      </h2>
+      <p class="doc-meta">
+        <span>{{ entry.doc.meta.publication.name }} — {{ entry.doc.meta.publication.number }}</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <time datetime="{{ entry.doc.meta.publication.date }}">{{ entry.doc.meta.publication.date | frenchDate }}</time>
+      </p>
+      <p class="doc-status" data-status="{{ entry.doc.meta.transcription.status }}">
+        <span class="visually-hidden">Statut de transcription : </span>{{ entry.doc.meta.transcription.status | shortStatusLabel }}
+      </p>
+    </li>
+    {% endif %}
+  {% endfor %}
+</ul>

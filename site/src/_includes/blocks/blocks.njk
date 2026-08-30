@@ -1,0 +1,206 @@
+{# One macro per addressable block kind (article, paragraph, list item,
+   citation, recital, signature), all composing the shared `blockShell` for
+   their id/actions/status-badge chrome -- see the plan's "Block model &
+   templates" section. A hierarchy level (title/chapter/section) is a
+   navigable anchor but not itself a shareable "block" (no citation
+   action), so it gets an id without the actions row.
+
+   Every render macro takes `(node, ctx)`, where `ctx` bundles the values
+   every block needs regardless of kind: `slug` (the document), `site`
+   (repo/commitSha, for the issueUrl filter), `status` (this document's
+   transcription status, repeated at every block per the design), and
+   `docLabel` (a short "Décret sur l'état d'urgence"-style citation
+   suffix, used in the copy action's citation line). #}
+
+{% macro statusPill(status) %}
+<a class="status-pill status-{{ status }}" href="#transcription-status" title="Statut de transcription : {{ status | statusLabel }}">{{ status | upper }}</a>
+{% endmacro %}
+
+{% macro statusBanner(transcription) %}
+<p class="status-banner status-{{ transcription.status }}" id="transcription-status">
+  Transcription <strong>{{ transcription.status | statusLabel }}</strong>{% if transcription.by %}, par {{ transcription.by }}{% endif %}{% if transcription.date %}, le {{ transcription.date }}{% endif %}.
+</p>
+{% endmacro %}
+
+{% macro blockActions(node, ctx) %}
+<div class="block-actions">
+  <button type="button" class="action action-copy" data-action="copy">Copier</button>
+  <button type="button" class="action action-copy-text" data-action="copy-text">Texte seul</button>
+  <a class="action action-report" href="{{ node | issueUrl(ctx.slug, ctx.site.commitSha) }}" target="_blank" rel="noopener">Signaler une erreur</a>
+  <button type="button" class="action action-share" data-action="share-image">Partager en image</button>
+</div>
+{% endmacro %}
+
+{% macro blockShell(node, ctx, cssClass, tag, menuPosition) %}
+{% set tag = tag or "div" %}
+{% set menuPosition = menuPosition or "bottom" %}
+{% set menuId = node.subId ~ "-menu" %}
+{#- Everything card.js needs to build a "share as image" card client-side
+   lives in these data-* attributes -- it never re-parses the AKN XML, it
+   just reads what's already been server-rendered here. `node.qrDataUrl`
+   is computed once in the data layer (lib/qr.js), not a template filter:
+   an async filter used inside a macro that also uses `caller()` (this one
+   does both) doesn't compose in Nunjucks.
+
+   The actions live in a native popover (`popover` on `.block-meta`,
+   `command`/`commandfor` on the trigger button) rather than a hand-rolled
+   show/hide -- the browser handles opening, light-dismiss on an outside
+   click, and Escape-to-close entirely on its own, and a popover renders
+   in the top layer, so there's nothing to reflow. CSS anchor positioning
+   ties the popover to its own trigger button (see site.css's
+   `anchor-scope` for how every block reuses the same anchor-name
+   without them colliding -- nothing dynamic needed here). `menuPosition`
+   is "bottom" (default -- the trigger sits in the block's own
+   bottom-right corner, right next to its own short text) or "top"
+   (articles only -- a long article's own action menu would otherwise
+   end up below dozens of paragraphs/list items, practically
+   undiscoverable, so it sits next to the article number instead; see
+   renderArticle). #}
+<{{ tag }} class="block {{ cssClass }} menu-{{ menuPosition }}" id="{{ node.subId }}" data-block
+    data-subid="{{ node.subId }}"
+    data-citation="{{ node.label }} — {{ ctx.docLabel }}"
+    data-text="{{ node.text }}"
+    data-label="{{ node.label }}"
+    data-doclabel="{{ ctx.docLabel }}"
+    data-status="{{ ctx.status }}"
+    data-qr="{{ node.qrDataUrl }}">
+  <div class="block-body">{{ caller() }}</div>
+  <button type="button" class="block-menu-trigger" command="toggle-popover" commandfor="{{ menuId }}" aria-label="Actions pour ce passage">⋮</button>
+  <div class="block-meta" id="{{ menuId }}" popover>
+    {{ statusPill(ctx.status) }}
+    {{ blockActions(node, ctx) }}
+  </div>
+</{{ tag }}>
+{% endmacro %}
+
+{% macro renderRuns(runs) %}{% for r in runs %}{% if r.type == "illegible" %}<mark class="illisible" title="Passage illisible dans le scan — meilleure supposition affichée">{{ r.text }}</mark>{% else %}{{ r.text }}{% endif %}{% endfor %}{% endmacro %}
+
+{% macro renderParagraph(node, ctx) %}
+{% call blockShell(node, ctx, "block-paragraph") %}
+<p>{{ renderRuns(node.runs) }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro renderLeaf(node, ctx, cssClass) %}
+{% call blockShell(node, ctx, cssClass) %}
+<p>{{ renderRuns(node.runs) }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro renderItem(node, ctx) %}
+{% call blockShell(node, ctx, "block-item", "li") %}
+<span class="item-num">{{ node.num }}</span>
+<span class="item-text">{{ renderRuns(node.runs) }}</span>
+{% for child in node.children %}{% if child.kind == "list" %}{{ renderList(child, ctx) }}{% endif %}{% endfor %}
+{% endcall %}
+{% endmacro %}
+
+{% macro renderList(node, ctx) %}
+<ol class="block-list" id="{{ node.subId }}">
+  {% for item in node.children %}{{ renderItem(item, ctx) }}{% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro renderArticle(node, ctx) %}
+{% call blockShell(node, ctx, "block-article", "section", "top") %}
+<p class="article-num">{{ node.num }}</p>
+{#- An article with exactly one plain paragraph and nothing else (the
+   common case -- most articles are one sentence) has no second thing to
+   independently address: nesting a second block for that lone paragraph
+   just puts two action rows back-to-back with nothing visible between
+   them. Render its text directly instead; a multi-paragraph or
+   list-bearing article keeps each piece independently shareable below. #}
+{% if node.children.length == 1 and node.children[0].kind == "paragraph" %}
+<div class="article-body">
+  <p>{{ renderRuns(node.children[0].runs) }}</p>
+</div>
+{% else %}
+<div class="article-body">
+  {% for child in node.children %}
+    {% if child.kind == "paragraph" %}{{ renderParagraph(child, ctx) }}
+    {% elif child.kind == "list" %}{{ renderList(child, ctx) }}
+    {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+{% endcall %}
+{% endmacro %}
+
+{% macro renderHier(node, ctx) %}
+<section class="hier hier-{{ node.level }}" id="{{ node.subId }}">
+  <h2 class="hier-heading">{{ node.num }}{% if node.heading %} — {{ node.heading }}{% endif %}</h2>
+  {% for child in node.children %}
+    {% if child.kind == "hier" %}{{ renderHier(child, ctx) }}
+    {% elif child.kind == "article" %}{{ renderArticle(child, ctx) }}
+    {% endif %}
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro renderPreambleChild(node, ctx) %}
+  {% if node.kind == "citations" %}
+    <div class="citations">{% for c in node.children %}{{ renderLeaf(c, ctx, "block-citation") }}{% endfor %}</div>
+  {% elif node.kind == "recitals" %}
+    <div class="recitals">{% for r in node.children %}{{ renderLeaf(r, ctx, "block-recital") }}{% endfor %}</div>
+  {% elif node.kind == "formula" %}
+    <p class="formula formula-{{ node.name }}">{{ renderRuns(node.runs) }}</p>
+  {% elif node.kind == "block" %}
+    <p class="narrative narrative-{{ node.name }}">{{ renderRuns(node.runs) }}</p>
+  {% endif %}
+{% endmacro %}
+
+{% macro renderConclusions(conclusions, ctx) %}
+{% if conclusions.closing %}<p class="narrative narrative-closing">{{ renderRuns(conclusions.closing.runs) }}</p>{% endif %}
+{% if conclusions.signatures %}
+<div class="signatures">
+  {% for s in conclusions.signatures.children %}{{ renderLeaf(s, ctx, "block-signature") }}{% endfor %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{# The gazette's own letterhead (tagline, "JOURNAL OFFICIEL...", director,
+   motto, "RÉPUBLIQUE D'HAÏTI", ...) -- parsed from <preface>'s <block>
+   elements, none of which carry an eId (not individually addressable). #}
+{% macro renderMasthead(masthead) %}
+{% if masthead and masthead.length %}
+<div class="masthead">
+  {% for m in masthead %}<p class="narrative narrative-{{ m.name }}">{{ renderRuns(m.runs) }}</p>{% endfor %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% set colophonLabels = {
+  "printer_statement": "Imprimeur",
+  "issn": "ISSN",
+  "depot_legal_number": "Dépôt légal",
+  "depot_legal_institution": "Dépôt légal, institution",
+  "copyright_year": "Droits réservés",
+  "publisher_name": "Éditeur",
+  "address_1": "Adresse",
+  "address_2": "Adresse",
+  "po_box": "Boîte postale",
+  "phone_1": "Téléphone",
+  "phone_2": "Téléphone",
+  "phone_3": "Téléphone",
+  "phone_4": "Téléphone",
+  "email": "Courriel",
+  "website": "Site Web",
+  "print_run": "Tirage"
+} %}
+
+{# The Presses Nationales colophon at the back of the gazette issue --
+   provenance about the printed artifact, not the legal text itself, so
+   it's rendered from `meta.colophon`, not from `conclusions`. `phone_raw`
+   and `unrecognized` are internal-only (the split-out phone_N entries and
+   the human-readable fields already cover what's worth showing). #}
+{% macro renderColophon(colophon) %}
+{% if colophon and colophon.length %}
+<dl class="colophon">
+  {% for f in colophon %}
+    {% if f.name != "unrecognized" and f.name != "phone_raw" %}
+    <div class="colophon-row"><dt>{{ colophonLabels[f.name] or f.name }}</dt><dd>{{ renderRuns(f.runs) }}</dd></div>
+    {% endif %}
+  {% endfor %}
+</dl>
+{% endif %}
+{% endmacro %}

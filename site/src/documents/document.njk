@@ -1,0 +1,47 @@
+---
+pagination:
+  data: documents
+  size: 1
+  alias: entry
+permalink: "/documents/{{ entry.slug }}/"
+layout: layouts/document.njk
+eleventyComputed:
+  title: "{{ entry.doc.meta.publication.name }} — {{ entry.doc.meta.publication.number }}"
+---
+{% import "blocks/blocks.njk" as blocks %}
+{% set ctx = {
+  slug: entry.slug,
+  site: site,
+  status: entry.doc.meta.transcription.status,
+  docLabel: entry.doc.meta.publication.name ~ " — " ~ entry.doc.meta.publication.number
+} %}
+<header class="document-header">
+  {{ blocks.renderMasthead(entry.doc.masthead) }}
+  <p class="document-kicker">{{ entry.doc.meta.publication.name }} — {{ entry.doc.meta.publication.number }} — {{ entry.doc.meta.publication.date }}</p>
+  <h1 class="document-title">{{ entry.doc.title }}</h1>
+  {{ blocks.statusBanner(entry.doc.meta.transcription) }}
+  {% if entry.doc.meta.disclaimer %}<p class="disclaimer">{{ entry.doc.meta.disclaimer }}</p>{% endif %}
+</header>
+
+<section class="preamble">
+  {% for node in entry.doc.preamble %}{{ blocks.renderPreambleChild(node, ctx) }}{% endfor %}
+</section>
+
+<section class="body">
+  {% for node in entry.doc.body %}
+    {% if node.kind == "hier" %}{{ blocks.renderHier(node, ctx) }}
+    {% elif node.kind == "article" %}{{ blocks.renderArticle(node, ctx) }}
+    {% endif %}
+  {% endfor %}
+</section>
+
+<section class="conclusions">
+  {{ blocks.renderConclusions(entry.doc.conclusions, ctx) }}
+</section>
+
+{% if entry.doc.meta.colophon.length %}
+<section class="colophon-section">
+  <h2>Informations sur l'impression</h2>
+  {{ blocks.renderColophon(entry.doc.meta.colophon) }}
+</section>
+{% endif %}

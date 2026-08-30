@@ -1,0 +1,491 @@
+:root {
+    --fg: #1c1b19;
+    --bg: #fbfaf8;
+    --surface: #f4f2ee;
+    --muted: #605d57;
+    --border: #dcd8d1;
+    --link: #0a4d8c;
+
+    --status-brute-bg: #fbf0dc;
+    --status-brute-fg: #7a5210;
+    --status-transcrite-bg: #eaf1fb;
+    --status-transcrite-fg: #0a4d8c;
+    --status-verifiee-bg: #e9f7ef;
+    --status-verifiee-fg: #1e6b3a;
+
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --fg: #e8e6e1;
+        --bg: #16151a;
+        --surface: #1f1e23;
+        --muted: #9b9892;
+        --border: #33313a;
+        --link: #7fb3e8;
+
+        --status-brute-bg: #33260f;
+        --status-brute-fg: #e0b264;
+        --status-transcrite-bg: #16283d;
+        --status-transcrite-fg: #8fbdf0;
+        --status-verifiee-bg: #16301f;
+        --status-verifiee-fg: #8ed3a8;
+    }
+}
+
+:root[data-theme="dark"] {
+    --fg: #e8e6e1;
+    --bg: #16151a;
+    --surface: #1f1e23;
+    --muted: #9b9892;
+    --border: #33313a;
+    --link: #7fb3e8;
+
+    --status-brute-bg: #33260f;
+    --status-brute-fg: #e0b264;
+    --status-transcrite-bg: #16283d;
+    --status-transcrite-fg: #8fbdf0;
+    --status-verifiee-bg: #16301f;
+    --status-verifiee-fg: #8ed3a8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--link);
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    font-family: system-ui, sans-serif;
+}
+.site-title {
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--fg);
+}
+.site-nav a {
+    margin-left: 1rem;
+    text-decoration: none;
+}
+.theme-toggle {
+    margin-left: 1rem;
+    font: inherit;
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--fg);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background: var(--surface);
+}
+
+main {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.site-footer {
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    margin-top: 3rem;
+}
+
+.document-kicker {
+    font-family: system-ui, sans-serif;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+}
+.document-title {
+    margin-top: 0;
+}
+.disclaimer {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.masthead {
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.masthead p {
+    margin: 0.2rem 0;
+}
+.masthead .narrative-motto,
+.masthead .narrative-republique {
+    font-weight: bold;
+    letter-spacing: 0.03em;
+}
+
+/* --- transcription status ------------------------------------------- */
+
+.status-banner {
+    font-family: system-ui, sans-serif;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.4rem;
+    font-size: 0.95rem;
+}
+.status-pill {
+    display: inline-block;
+    font-family: system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    text-decoration: none;
+}
+.status-brute,
+.status-banner.status-brute {
+    background: var(--status-brute-bg);
+    color: var(--status-brute-fg);
+}
+.status-transcrite,
+.status-banner.status-transcrite {
+    background: var(--status-transcrite-bg);
+    color: var(--status-transcrite-fg);
+}
+.status-verifiee,
+.status-banner.status-verifiee {
+    background: var(--status-verifiee-bg);
+    color: var(--status-verifiee-fg);
+}
+
+/* --- blocks ------------------------------------------------------------ */
+
+.block {
+    position: relative;
+    /* Re-scopes --menu-trigger (see below) to this specific block: a
+       nested block (a list item's own .block sits inside its article's)
+       gets its own independent binding of that name to its own trigger,
+       rather than every popover on the page racing to resolve the same
+       literal anchor-name against whichever trigger happens to declare
+       it first/nearest. This is what lets every block reuse one static
+       anchor-name instead of each needing a distinct one generated
+       per-instance. */
+    anchor-scope: --menu-trigger;
+}
+.block-article {
+    margin: 2rem 0;
+    padding-top: 0.25rem;
+    padding-right: 2rem; /* room for the top-corner "⋮" trigger */
+}
+.block-paragraph,
+.block-item,
+.block-citation,
+.block-recital,
+.block-signature {
+    margin: 0.4rem 0;
+    padding: 0.15rem 1.7rem 0.15rem 0.15rem; /* extra right padding: room for the corner trigger */
+    border-radius: 0.25rem;
+}
+.block:target {
+    background: #fff8dd;
+}
+
+.article-num {
+    font-family: system-ui, sans-serif;
+    font-weight: bold;
+    margin: 0 0 0.4rem;
+}
+.block-list {
+    list-style: none;
+    padding-left: 1.2rem;
+}
+.item-num {
+    font-weight: bold;
+    margin-right: 0.3rem;
+}
+
+.illisible {
+    background: #fff2b2;
+    padding: 0 0.15rem;
+    cursor: help;
+}
+
+/* --- block actions: a "⋮" trigger opening a native popover --------------
+   `.block-meta` is a real `popover` (see blocks.njk), invoked by the
+   trigger's `command="toggle-popover"` -- the browser owns opening it,
+   light-dismissing it on an outside click, and closing it on Escape;
+   none of that is hand-rolled JS here. A popover renders in the top
+   layer, so there is nothing for it to reflow.
+
+   CSS anchor positioning (`anchor-name`/`position-anchor`/`anchor()`)
+   ties the popover to its own trigger button (a plain `position:
+   absolute` inside `.block` wouldn't reach it once it's promoted to the
+   top layer). Every trigger declares the same literal `--menu-trigger`
+   name -- `.block`'s `anchor-scope` (above) is what keeps each one
+   bound to its own popover instead of colliding, so nothing here needs
+   a per-instance identifier.
+
+   Setting all four inset sides explicitly (the two not being used to
+   `auto`) is required: a popover's UA stylesheet default otherwise
+   still contributes its own `left`/`bottom` even when only `top`/
+   `right` are set, silently overriding the `anchor()` values
+   `getComputedStyle` reports back as resolved.
+
+   `.menu-top` (articles only, see renderArticle) positions next to the
+   article number instead of the block's bottom-right corner: a long
+   article's own action menu living below dozens of paragraphs/list
+   items would be practically undiscoverable there. */
+
+.block-menu-trigger {
+    anchor-name: --menu-trigger;
+    position: absolute;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    opacity: 0.55;
+}
+.block-menu-trigger:hover,
+.block-menu-trigger:focus {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.06);
+}
+.menu-bottom > .block-menu-trigger {
+    right: 0;
+    bottom: 0;
+}
+.menu-top > .block-menu-trigger {
+    right: 0;
+    top: 0;
+}
+
+.block-meta {
+    position: fixed;
+    position-anchor: --menu-trigger;
+    margin: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+/* The UA stylesheet already hides a popover until it's opened; scoping
+   `display` to :popover-open (rather than setting it unconditionally)
+   keeps that hiding in force. */
+.block-meta:popover-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+/* Direct-child (not descendant) combinators: an article (.menu-top)
+   contains its own paragraphs/items (.menu-bottom), and a descendant
+   selector here would match a nested block's popover too, through its
+   .menu-top ancestor -- exactly backwards from a real bug this had. */
+.menu-bottom > .block-meta {
+    left: auto;
+    top: auto;
+    right: anchor(right);
+    bottom: anchor(top);
+    margin-bottom: 0.3rem;
+}
+.menu-top > .block-meta {
+    left: auto;
+    bottom: auto;
+    right: anchor(right);
+    top: anchor(bottom);
+    margin-top: 0.3rem;
+}
+.block-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+.action {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--link);
+    text-decoration: none;
+    cursor: pointer;
+}
+.action:hover,
+.action:focus {
+    text-decoration: underline;
+}
+
+.narrative {
+    color: var(--muted);
+}
+
+.colophon-section {
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: 2rem;
+}
+.colophon-section h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0 0 0.5rem;
+}
+.colophon {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.15rem 0.75rem;
+    margin: 0;
+}
+.colophon-row {
+    display: contents;
+}
+.colophon dt {
+    font-weight: bold;
+}
+.colophon dd {
+    margin: 0;
+}
+
+.document-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.list-card {
+    position: relative;
+    padding: 1.25rem 1rem;
+    margin: 0 -1rem;
+    border-radius: 3px;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 120ms ease;
+}
+
+.list-card:hover {
+    background: var(--surface);
+}
+
+.list-card:has(a:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+}
+
+.doc-type {
+    margin: 0 0 0.35rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.doc-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.45;
+    max-width: 58ch;
+}
+
+.doc-title a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+.doc-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.list-card:hover .doc-title a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.doc-meta {
+    margin: 0.5rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    color: var(--muted);
+}
+
+.doc-meta .sep {
+    padding: 0 0.4em;
+}
+
+.doc-status {
+    display: inline-block;
+    margin: 0.6rem 0 0;
+    padding: 0.15rem 0.55rem;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.doc-status[data-status="brute"] {
+    background: var(--status-brute-bg);
+    color: var(--status-brute-fg);
+}
+
+.doc-status[data-status="transcrite"] {
+    background: var(--status-transcrite-bg);
+    color: var(--status-transcrite-fg);
+}
+
+.doc-status[data-status="verifiee"] {
+    background: var(--status-verifiee-bg);
+    color: var(--status-verifiee-fg);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .list-card {
+        transition: none;
+    }
+}
