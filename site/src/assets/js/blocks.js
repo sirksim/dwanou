@@ -4,9 +4,9 @@
 //  1. Copy / share-as-image -- the Clipboard API and the client-side card
 //     generator (site/src/assets/js/card.js, lazy-loaded on first use) have
 //     no HTML-only equivalent.
-//  2. On a touch device (no hover input), a long-press reveals a block's
-//     actions -- see site.css's `@media (hover: hover)` rule, which covers
-//     the hover-capable case in pure CSS with no JS involved at all.
+//  2. Opening/closing a block's "⋮" actions popover on a click (a device
+//     with a real hover input also gets it on hover/focus for free, pure
+//     CSS, no JS involved -- see site.css's `@media (hover: hover)` rule).
 (function () {
   function flash(button, label, revertDelay) {
     var original = button.textContent;
@@ -57,9 +57,44 @@
     return shareBlockAsImage;
   }
 
+  // --- "⋮" popover ---------------------------------------------------------
+
+  function closeAllMenus() {
+    var open = document.querySelectorAll(".block.menu-open");
+    for (var i = 0; i < open.length; i++) {
+      open[i].classList.remove("menu-open");
+      var trigger = open[i].querySelector(".block-menu-trigger");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeAllMenus();
+  });
+
   document.body.addEventListener("click", function (event) {
+    var trigger = event.target.closest(".block-menu-trigger");
+    if (trigger) {
+      event.preventDefault();
+      event.stopPropagation();
+      var block = trigger.closest("[data-block]");
+      if (!block) return;
+      var wasOpen = block.classList.contains("menu-open");
+      closeAllMenus();
+      if (!wasOpen) {
+        block.classList.add("menu-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+      return;
+    }
+
     var actionEl = event.target.closest("[data-action]");
-    if (!actionEl) return;
+    if (!actionEl) {
+      // A click anywhere else -- outside any popover -- closes whichever
+      // one happens to be open.
+      if (!event.target.closest(".block-meta")) closeAllMenus();
+      return;
+    }
     var action = actionEl.dataset.action;
     var block = actionEl.closest("[data-block]");
     if (!block) return;
@@ -112,71 +147,4 @@
         });
     }
   });
-
-  // --- long-press reveal on touch devices ---------------------------------
-
-  var LONG_PRESS_MS = 500;
-  var MOVE_CANCEL_PX = 10;
-  var pressTimer = null;
-  var pressStart = null;
-  var revealedBlock = null;
-
-  function reveal(block) {
-    if (revealedBlock && revealedBlock !== block) {
-      revealedBlock.classList.remove("actions-revealed");
-    }
-    block.classList.add("actions-revealed");
-    revealedBlock = block;
-  }
-
-  function clearReveal() {
-    if (revealedBlock) {
-      revealedBlock.classList.remove("actions-revealed");
-      revealedBlock = null;
-    }
-  }
-
-  function cancelPress() {
-    if (pressTimer) {
-      window.clearTimeout(pressTimer);
-      pressTimer = null;
-    }
-    pressStart = null;
-  }
-
-  document.body.addEventListener("pointerdown", function (event) {
-    if (event.pointerType !== "touch") return;
-    var block = event.target.closest("[data-block]");
-    if (!block) {
-      clearReveal();
-      return;
-    }
-    pressStart = { x: event.clientX, y: event.clientY };
-    pressTimer = window.setTimeout(function () {
-      reveal(block);
-      pressTimer = null;
-    }, LONG_PRESS_MS);
-  });
-
-  document.body.addEventListener("pointermove", function (event) {
-    if (event.pointerType !== "touch" || !pressStart) return;
-    var dx = event.clientX - pressStart.x;
-    var dy = event.clientY - pressStart.y;
-    if (Math.sqrt(dx * dx + dy * dy) > MOVE_CANCEL_PX) cancelPress();
-  });
-
-  document.body.addEventListener("pointerup", cancelPress);
-  document.body.addEventListener("pointercancel", cancelPress);
-
-  // A plain tap outside any block (or on a block that isn't the currently
-  // revealed one, and wasn't itself a long-press) hides the actions again.
-  document.body.addEventListener(
-    "pointerup",
-    function (event) {
-      if (event.pointerType !== "touch") return;
-      var block = event.target.closest("[data-block]");
-      if (revealedBlock && block !== revealedBlock) clearReveal();
-    },
-    true
-  );
 })();

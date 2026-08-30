@@ -117,6 +117,7 @@ main {
 .block-article {
     margin: 2rem 0;
     padding-top: 0.25rem;
+    padding-right: 2rem; /* room for the top-corner "⋮" trigger */
 }
 .block-paragraph,
 .block-item,
@@ -124,7 +125,7 @@ main {
 .block-recital,
 .block-signature {
     margin: 0.4rem 0;
-    padding: 0.15rem 0.5rem 0.15rem 0.15rem;
+    padding: 0.15rem 1.7rem 0.15rem 0.15rem; /* extra right padding: room for the corner trigger */
     border-radius: 0.25rem;
 }
 .block:target {
@@ -151,33 +152,88 @@ main {
     cursor: help;
 }
 
+/* --- block actions: a "⋮" trigger opening a small popover ---------------
+   Both are always `position: absolute`, so opening/closing one never
+   reflows surrounding text -- a plain display:none/flex toggle on an
+   in-flow row used to shove everything below it up and down. A device
+   with a real hover input gets the popover on hover/focus for free
+   (pure CSS, no JS); everyone else (touch, keyboard, or just clicking)
+   uses the trigger button, toggled by blocks.js.
+
+   `.menu-top` (articles only, see renderArticle) anchors both next to
+   the article number instead of the block's bottom-right corner: a long
+   article's own action menu living below dozens of paragraphs/list
+   items would be practically undiscoverable there. */
+
+.block-menu-trigger {
+    position: absolute;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    opacity: 0.55;
+}
+.block-menu-trigger:hover,
+.block-menu-trigger:focus {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.06);
+}
+.menu-bottom > .block-menu-trigger {
+    right: 0;
+    bottom: 0;
+}
+.menu-top > .block-menu-trigger {
+    right: 0;
+    top: 0;
+}
+
 .block-meta {
     display: none;
-    align-items: center;
-    gap: 0.6rem;
+    position: absolute;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     font-family: system-ui, sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--muted);
-    margin-top: 0.15rem;
+    white-space: nowrap;
+    z-index: 20;
 }
-/* A device with a real hover input reveals actions on hover/keyboard
-   focus -- pure CSS. A touch device has no hover to reuse, so it's
-   revealed instead by a long-press (blocks.js toggles .actions-revealed);
-   `display: none` (not just opacity) so a hidden action row never leaves
-   an empty-looking gap the way two adjacent always-visible rows used to. */
+.menu-bottom > .block-meta {
+    right: 0;
+    bottom: 100%;
+    margin-bottom: 0.3rem;
+}
+.menu-top > .block-meta {
+    right: 0;
+    top: 1.8rem;
+}
+
 @media (hover: hover) {
     .block:hover > .block-meta,
     .block:focus-within > .block-meta {
         display: flex;
     }
 }
-.block.actions-revealed > .block-meta {
+.block.menu-open > .block-meta {
     display: flex;
 }
+
 .block-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
 }
 .action {
     background: none;

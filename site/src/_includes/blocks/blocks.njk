@@ -31,15 +31,27 @@
 </div>
 {% endmacro %}
 
-{% macro blockShell(node, ctx, cssClass, tag) %}
+{% macro blockShell(node, ctx, cssClass, tag, menuPosition) %}
 {% set tag = tag or "div" %}
+{% set menuPosition = menuPosition or "bottom" %}
 {#- Everything card.js needs to build a "share as image" card client-side
    lives in these data-* attributes -- it never re-parses the AKN XML, it
    just reads what's already been server-rendered here. `node.qrDataUrl`
    is computed once in the data layer (lib/qr.js), not a template filter:
    an async filter used inside a macro that also uses `caller()` (this one
-   does both) doesn't compose in Nunjucks. #}
-<{{ tag }} class="block {{ cssClass }}" id="{{ node.subId }}" data-block
+   does both) doesn't compose in Nunjucks.
+
+   The actions live behind a small "⋮" trigger, absolutely positioned so
+   opening/closing it never reflows surrounding text -- a device with a
+   real hover input also gets it on :hover/:focus-within for free (CSS
+   only, see site.css), but the trigger+click path is what makes it work
+   on touch too. `menuPosition` is "bottom" (default -- the trigger sits
+   in the block's own bottom-right corner, right next to its own short
+   text) or "top" (articles only -- a long article's own action menu
+   would otherwise end up below dozens of paragraphs/list items,
+   practically undiscoverable, so it sits next to the article number
+   instead; see renderArticle). #}
+<{{ tag }} class="block {{ cssClass }} menu-{{ menuPosition }}" id="{{ node.subId }}" data-block
     data-subid="{{ node.subId }}"
     data-citation="{{ node.label }} — {{ ctx.docLabel }}"
     data-text="{{ node.text }}"
@@ -48,6 +60,7 @@
     data-status="{{ ctx.status }}"
     data-qr="{{ node.qrDataUrl }}">
   <div class="block-body">{{ caller() }}</div>
+  <button type="button" class="block-menu-trigger" aria-label="Actions pour ce passage" aria-haspopup="true" aria-expanded="false">⋮</button>
   <div class="block-meta">
     {{ statusPill(ctx.status) }}
     {{ blockActions(node, ctx) }}
@@ -84,7 +97,7 @@
 {% endmacro %}
 
 {% macro renderArticle(node, ctx) %}
-{% call blockShell(node, ctx, "block-article", "section") %}
+{% call blockShell(node, ctx, "block-article", "section", "top") %}
 <p class="article-num">{{ node.num }}</p>
 {#- An article with exactly one plain paragraph and nothing else (the
    common case -- most articles are one sentence) has no second thing to
