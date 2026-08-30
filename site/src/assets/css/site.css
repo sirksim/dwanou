@@ -1,15 +1,54 @@
 :root {
-    --fg: #1a1a1a;
-    --bg: #ffffff;
-    --muted: #5a5a5a;
-    --border: #ddd;
+    --fg: #1c1b19;
+    --bg: #fbfaf8;
+    --surface: #f4f2ee;
+    --muted: #605d57;
+    --border: #dcd8d1;
     --link: #0a4d8c;
-    --status-brute-bg: #fdecea;
-    --status-brute-fg: #8a2c1d;
+
+    --status-brute-bg: #fbf0dc;
+    --status-brute-fg: #7a5210;
     --status-transcrite-bg: #eaf1fb;
     --status-transcrite-fg: #0a4d8c;
     --status-verifiee-bg: #e9f7ef;
     --status-verifiee-fg: #1e6b3a;
+
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --fg: #e8e6e1;
+        --bg: #16151a;
+        --surface: #1f1e23;
+        --muted: #9b9892;
+        --border: #33313a;
+        --link: #7fb3e8;
+
+        --status-brute-bg: #33260f;
+        --status-brute-fg: #e0b264;
+        --status-transcrite-bg: #16283d;
+        --status-transcrite-fg: #8fbdf0;
+        --status-verifiee-bg: #16301f;
+        --status-verifiee-fg: #8ed3a8;
+    }
+}
+
+:root[data-theme="dark"] {
+    --fg: #e8e6e1;
+    --bg: #16151a;
+    --surface: #1f1e23;
+    --muted: #9b9892;
+    --border: #33313a;
+    --link: #7fb3e8;
+
+    --status-brute-bg: #33260f;
+    --status-brute-fg: #e0b264;
+    --status-transcrite-bg: #16283d;
+    --status-transcrite-fg: #8fbdf0;
+    --status-verifiee-bg: #16301f;
+    --status-verifiee-fg: #8ed3a8;
 }
 
 * {
@@ -328,12 +367,109 @@ main {
 
 .document-list {
     list-style: none;
+    margin: 0;
     padding: 0;
 }
-.document-list li {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.4rem 0;
+
+.list-card {
+    position: relative;
+    padding: 1.25rem 1rem;
+    margin: 0 -1rem;
+    border-radius: 3px;
     border-bottom: 1px solid var(--border);
+    transition: background-color 120ms ease;
+}
+
+.list-card:hover {
+    background: var(--surface);
+}
+
+.list-card:has(a:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+}
+
+.doc-type {
+    margin: 0 0 0.35rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.doc-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.45;
+    max-width: 58ch;
+}
+
+.doc-title a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+.doc-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.list-card:hover .doc-title a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.doc-meta {
+    margin: 0.5rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    color: var(--muted);
+}
+
+.doc-meta .sep {
+    padding: 0 0.4em;
+}
+
+.doc-status {
+    display: inline-block;
+    margin: 0.6rem 0 0;
+    padding: 0.15rem 0.55rem;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.doc-status[data-status="brute"] {
+    background: var(--status-brute-bg);
+    color: var(--status-brute-fg);
+}
+
+.doc-status[data-status="transcrite"] {
+    background: var(--status-transcrite-bg);
+    color: var(--status-transcrite-fg);
+}
+
+.doc-status[data-status="verifiee"] {
+    background: var(--status-verifiee-bg);
+    color: var(--status-verifiee-fg);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .list-card {
+        transition: none;
+    }
 }

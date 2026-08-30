@@ -10,9 +10,19 @@ chaque texte.</p>
 <ul class="document-list">
   {% for entry in documents %}
     {% if entry.published %}
-    <li>
-      <a href="/documents/{{ entry.slug }}/">{{ entry.doc.meta.publication.name }} — {{ entry.doc.meta.publication.number }}</a>
-      <span class="status-pill status-{{ entry.doc.meta.transcription.status }}">{{ entry.doc.meta.transcription.status | upper }}</span>
+    <li class="list-card">
+      <p class="doc-type">{{ entry.doc.type | docTypeLabel }}</p>
+      <h2 class="doc-title">
+        <a href="/documents/{{ entry.slug }}/">{{ entry.doc.title }}</a>
+      </h2>
+      <p class="doc-meta">
+        <span>{{ entry.doc.meta.publication.name }} — {{ entry.doc.meta.publication.number }}</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <time datetime="{{ entry.doc.meta.publication.date }}">{{ entry.doc.meta.publication.date | frenchDate }}</time>
+      </p>
+      <p class="doc-status" data-status="{{ entry.doc.meta.transcription.status }}">
+        <span class="visually-hidden">Statut de transcription : </span>{{ entry.doc.meta.transcription.status | shortStatusLabel }}
+      </p>
     </li>
     {% endif %}
   {% endfor %}

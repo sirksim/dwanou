@@ -1,9 +1,30 @@
 import { buildIssueUrl } from "./lib/issue-url.js";
+import { formatFrenchDate } from "./lib/french-date.js";
 
 const STATUS_LABELS = {
   brute: "brute — non relue",
   transcrite: "transcrite — relue une fois",
   verifiee: "vérifiée — relue deux fois",
+};
+
+// The documents list shows the same three statuses more tersely than the
+// document page's own banner (STATUS_LABELS above): only "brute" -- the
+// one a reader most needs a caveat about before trusting the text --
+// keeps its explanatory suffix.
+const SHORT_STATUS_LABELS = {
+  brute: "brute — non relue",
+  transcrite: "transcrite",
+  verifiee: "vérifiée",
+};
+
+// meta.yaml's own free-text `type` field (decret/loi/arrete/ordonnance),
+// capitalized for display -- an unrecognized value still gets a
+// reasonable capitalized fallback rather than showing raw and lowercase.
+const TYPE_LABELS = {
+  decret: "Décret",
+  loi: "Loi",
+  arrete: "Arrêté",
+  ordonnance: "Ordonnance",
 };
 
 export default function (eleventyConfig) {
@@ -17,6 +38,12 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
   eleventyConfig.addFilter("statusLabel", (status) => STATUS_LABELS[status] || status);
+  eleventyConfig.addFilter("shortStatusLabel", (status) => SHORT_STATUS_LABELS[status] || status);
+  eleventyConfig.addFilter(
+    "docTypeLabel",
+    (type) => TYPE_LABELS[type] || (type ? type[0].toUpperCase() + type.slice(1) : type)
+  );
+  eleventyConfig.addFilter("frenchDate", formatFrenchDate);
   // Reuses the exact, unit-tested URL builder from lib/issue-url.js rather
   // than re-implementing query-string construction inside a template.
   eleventyConfig.addFilter("issueUrl", (node, slug, commitSha) => buildIssueUrl(node, { slug, commitSha }));
