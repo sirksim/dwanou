@@ -14,9 +14,11 @@ import { parseAkn } from "../../lib/akn-parser.js";
 import { assignSubIds } from "../../lib/subids.js";
 import { assignLabels } from "../../lib/citation-label.js";
 import { zipProvenance } from "../../lib/provenance-zip.js";
+import { assignQrCodes } from "../../lib/qr.js";
 import { DOCUMENTS, REPO_ROOT } from "../../scripts/build-documents.mjs";
+import site from "./site.js";
 
-function loadDocument({ slug, published }) {
+async function loadDocument({ slug, published }) {
   const dir = join(REPO_ROOT, "documents", slug);
   const outputXmlPath = join(dir, "output.xml");
   if (!existsSync(outputXmlPath)) {
@@ -34,7 +36,11 @@ function loadDocument({ slug, published }) {
     onWarning: (message) => console.warn(`_data/documents.js (${slug}): ${message}`),
   });
 
+  await assignQrCodes(doc, `${site.baseUrl}/documents/${slug}/`);
+
   return { slug, published, doc };
 }
 
-export default DOCUMENTS.map(loadDocument);
+export default async function () {
+  return Promise.all(DOCUMENTS.map(loadDocument));
+}

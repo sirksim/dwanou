@@ -27,13 +27,26 @@
   <button type="button" class="action action-copy" data-action="copy">Copier</button>
   <button type="button" class="action action-copy-text" data-action="copy-text">Texte seul</button>
   <a class="action action-report" href="{{ node | issueUrl(ctx.slug, ctx.site.commitSha) }}" target="_blank" rel="noopener">Signaler une erreur</a>
-  <a class="action action-share" href="/assets/cards/{{ ctx.slug }}/{{ node.subId }}.png" download>Partager en image</a>
+  <button type="button" class="action action-share" data-action="share-image">Partager en image</button>
 </div>
 {% endmacro %}
 
 {% macro blockShell(node, ctx, cssClass, tag) %}
 {% set tag = tag or "div" %}
-<{{ tag }} class="block {{ cssClass }}" id="{{ node.subId }}" data-block data-subid="{{ node.subId }}" data-citation="{{ node.label }} — {{ ctx.docLabel }}" data-text="{{ node.text }}">
+{#- Everything card.js needs to build a "share as image" card client-side
+   lives in these data-* attributes -- it never re-parses the AKN XML, it
+   just reads what's already been server-rendered here. `node.qrDataUrl`
+   is computed once in the data layer (lib/qr.js), not a template filter:
+   an async filter used inside a macro that also uses `caller()` (this one
+   does both) doesn't compose in Nunjucks. #}
+<{{ tag }} class="block {{ cssClass }}" id="{{ node.subId }}" data-block
+    data-subid="{{ node.subId }}"
+    data-citation="{{ node.label }} — {{ ctx.docLabel }}"
+    data-text="{{ node.text }}"
+    data-label="{{ node.label }}"
+    data-doclabel="{{ ctx.docLabel }}"
+    data-status="{{ ctx.status }}"
+    data-qr="{{ node.qrDataUrl }}">
   <div class="block-body">{{ caller() }}</div>
   <div class="block-meta">
     {{ statusPill(ctx.status) }}
@@ -73,6 +86,17 @@
 {% macro renderArticle(node, ctx) %}
 {% call blockShell(node, ctx, "block-article", "section") %}
 <p class="article-num">{{ node.num }}</p>
+{#- An article with exactly one plain paragraph and nothing else (the
+   common case -- most articles are one sentence) has no second thing to
+   independently address: nesting a second block for that lone paragraph
+   just puts two action rows back-to-back with nothing visible between
+   them. Render its text directly instead; a multi-paragraph or
+   list-bearing article keeps each piece independently shareable below. #}
+{% if node.children.length == 1 and node.children[0].kind == "paragraph" %}
+<div class="article-body">
+  <p>{{ renderRuns(node.children[0].runs) }}</p>
+</div>
+{% else %}
 <div class="article-body">
   {% for child in node.children %}
     {% if child.kind == "paragraph" %}{{ renderParagraph(child, ctx) }}
@@ -80,6 +104,7 @@
     {% endif %}
   {% endfor %}
 </div>
+{% endif %}
 {% endcall %}
 {% endmacro %}
 

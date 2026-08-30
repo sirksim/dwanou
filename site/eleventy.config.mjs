@@ -7,10 +7,12 @@ const STATUS_LABELS = {
 };
 
 export default function (eleventyConfig) {
-  // Cards (satori output) and hand-written assets both live under
-  // src/assets/ -- Eleventy's own passthrough copy is the one thing that
-  // decides final _site/ layout, per the plan (cards/generate-cards.mjs
-  // only ever writes into the *input* tree, never touches _site directly).
+  // Hand-written assets, the client card bundle, resvg's WASM binary, and
+  // the two embedded fonts all live under src/assets/ -- Eleventy's own
+  // passthrough copy is the one thing that decides final _site/ layout.
+  // Share-card *images* are never pre-generated here (see
+  // src/assets/js/card.js): a QR code is the one small, genuinely
+  // build-time-cheap per-block image this site still produces.
   eleventyConfig.addPassthroughCopy("src/assets");
 
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value));

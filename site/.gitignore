@@ -2,7 +2,10 @@ node_modules
 _site
 .cache
 
-# Share-card PNGs are regenerated on every build (see cards/generate-cards.mjs
-# and README.md) -- never committed, so the repo doesn't accumulate binary
-# diffs every time a document's text changes.
-src/assets/cards/
+# Card generation moved client-side (see scripts/build-card-bundle.mjs and
+# src/assets/js/card.js) -- no PNGs are pre-generated at build time
+# anymore. What *is* generated at build time is the JS bundle itself and
+# resvg's WASM binary, both regenerated on every build from node_modules,
+# so neither is committed.
+src/assets/js/card.bundle.js
+src/assets/wasm/

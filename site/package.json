@@ -4,20 +4,23 @@
   "private": true,
   "scripts": {
     "build:documents": "bun scripts/build-documents.mjs",
-    "build:cards": "bun cards/generate-cards.mjs",
+    "build:card-bundle": "bun scripts/build-card-bundle.mjs",
     "build:eleventy": "bunx --bun @11ty/eleventy",
     "build:search": "bunx pagefind --site _site",
-    "build": "bun run build:documents && bun run build:cards && bun run build:eleventy && bun run build:search",
+    "build": "bun run build:documents && bun run build:card-bundle && bun run build:eleventy && bun run build:search",
     "serve": "bunx --bun @11ty/eleventy --serve",
     "test": "bun test"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.6",
-    "@resvg/resvg-js": "^2.6.2",
+    "@resvg/resvg-wasm": "^2.6.2",
     "fast-xml-parser": "^5.11.1",
     "js-yaml": "^5.4.1",
     "pagefind": "^1.5.2",
     "qrcode": "^1.5.4",
     "satori": "^0.33.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
