@@ -157,3 +157,50 @@
 </div>
 {% endif %}
 {% endmacro %}
+
+{# The gazette's own letterhead (tagline, "JOURNAL OFFICIEL...", director,
+   motto, "RÉPUBLIQUE D'HAÏTI", ...) -- parsed from <preface>'s <block>
+   elements, none of which carry an eId (not individually addressable). #}
+{% macro renderMasthead(masthead) %}
+{% if masthead and masthead.length %}
+<div class="masthead">
+  {% for m in masthead %}<p class="narrative narrative-{{ m.name }}">{{ renderRuns(m.runs) }}</p>{% endfor %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% set colophonLabels = {
+  "printer_statement": "Imprimeur",
+  "issn": "ISSN",
+  "depot_legal_number": "Dépôt légal",
+  "depot_legal_institution": "Dépôt légal, institution",
+  "copyright_year": "Droits réservés",
+  "publisher_name": "Éditeur",
+  "address_1": "Adresse",
+  "address_2": "Adresse",
+  "po_box": "Boîte postale",
+  "phone_1": "Téléphone",
+  "phone_2": "Téléphone",
+  "phone_3": "Téléphone",
+  "phone_4": "Téléphone",
+  "email": "Courriel",
+  "website": "Site Web",
+  "print_run": "Tirage"
+} %}
+
+{# The Presses Nationales colophon at the back of the gazette issue --
+   provenance about the printed artifact, not the legal text itself, so
+   it's rendered from `meta.colophon`, not from `conclusions`. `phone_raw`
+   and `unrecognized` are internal-only (the split-out phone_N entries and
+   the human-readable fields already cover what's worth showing). #}
+{% macro renderColophon(colophon) %}
+{% if colophon and colophon.length %}
+<dl class="colophon">
+  {% for f in colophon %}
+    {% if f.name != "unrecognized" and f.name != "phone_raw" %}
+    <div class="colophon-row"><dt>{{ colophonLabels[f.name] or f.name }}</dt><dd>{{ renderRuns(f.runs) }}</dd></div>
+    {% endif %}
+  {% endfor %}
+</dl>
+{% endif %}
+{% endmacro %}

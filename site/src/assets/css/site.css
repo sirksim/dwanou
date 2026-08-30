@@ -75,6 +75,22 @@ main {
     font-size: 0.95rem;
 }
 
+.masthead {
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.masthead p {
+    margin: 0.2rem 0;
+}
+.masthead .narrative-motto,
+.masthead .narrative-republique {
+    font-weight: bold;
+    letter-spacing: 0.03em;
+}
+
 /* --- transcription status ------------------------------------------- */
 
 .status-banner {
@@ -278,6 +294,36 @@ main {
 
 .narrative {
     color: var(--muted);
+}
+
+.colophon-section {
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: 2rem;
+}
+.colophon-section h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0 0 0.5rem;
+}
+.colophon {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.15rem 0.75rem;
+    margin: 0;
+}
+.colophon-row {
+    display: contents;
+}
+.colophon dt {
+    font-weight: bold;
+}
+.colophon dd {
+    margin: 0;
 }
 
 .document-list {
