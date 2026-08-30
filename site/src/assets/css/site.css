@@ -156,9 +156,11 @@ main {
    Both are always `position: absolute`, so opening/closing one never
    reflows surrounding text -- a plain display:none/flex toggle on an
    in-flow row used to shove everything below it up and down. A device
-   with a real hover input gets the popover on hover/focus for free
-   (pure CSS, no JS); everyone else (touch, keyboard, or just clicking)
-   uses the trigger button, toggled by blocks.js.
+   with a real hover input reveals the popover on hovering (or
+   keyboard-focusing) *the trigger itself* -- never the whole block, or
+   just reading the block's own text would keep popping it open.
+   Everyone else (touch, keyboard activation, or just clicking) uses the
+   trigger's click, toggled by blocks.js.
 
    `.menu-top` (articles only, see renderArticle) anchors both next to
    the article number instead of the block's bottom-right corner: a long
@@ -220,8 +222,13 @@ main {
 }
 
 @media (hover: hover) {
-    .block:hover > .block-meta,
-    .block:focus-within > .block-meta {
+    /* Scoped to the trigger itself (and the popover, once the pointer has
+       moved onto it) -- not `.block:hover`, which would pop the menu open
+       just from hovering the block's own text while reading it. */
+    .block-menu-trigger:hover ~ .block-meta,
+    .block-menu-trigger:focus ~ .block-meta,
+    .block-meta:hover,
+    .block-meta:focus-within {
         display: flex;
     }
 }
