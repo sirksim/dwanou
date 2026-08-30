@@ -159,16 +159,16 @@ main {
    none of that is hand-rolled JS here. A popover renders in the top
    layer, so there is nothing for it to reflow.
 
-   Tried CSS anchor positioning (`anchor-name`/`position-anchor`/
-   `anchor()`) here first, since it's the declarative match for "tie a
-   popover to its own trigger button" -- but even where `CSS.supports()`
-   reports it, the browser's own overflow-avoidance silently picked a
-   different final position than the `anchor()` values it reported back
-   via getComputedStyle, so the popover rendered nowhere near its
-   trigger. blocks.js positions it explicitly instead, from the
-   trigger's own `getBoundingClientRect()` on the popover's native
-   `toggle` event -- a few lines of well-understood JS beats a spec
-   feature that doesn't behave predictably in practice yet.
+   CSS anchor positioning (`anchor-name`/`position-anchor`/`anchor()`)
+   ties the popover to its own trigger button via the `--menu-anchor`
+   custom property each block sets inline (a plain `position: absolute`
+   inside `.block` wouldn't reach it once it's promoted to the top
+   layer). The first attempt at this only set `top`/`right` and left
+   `left`/`bottom` unset -- but a popover's UA stylesheet default still
+   contributes its own `left`/`bottom` even then, silently overriding the
+   `anchor()` values `getComputedStyle` reported back as resolved.
+   Setting all four sides explicitly (the unused two to `auto`) is what
+   actually makes the anchored position win.
 
    `.menu-top` (articles only, see renderArticle) positions next to the
    article number instead of the block's bottom-right corner: a long
@@ -176,6 +176,7 @@ main {
    items would be practically undiscoverable there. */
 
 .block-menu-trigger {
+    anchor-name: var(--menu-anchor);
     position: absolute;
     border: none;
     background: none;
@@ -204,6 +205,7 @@ main {
 
 .block-meta {
     position: fixed;
+    position-anchor: var(--menu-anchor);
     margin: 0;
     background: var(--bg);
     border: 1px solid var(--border);
@@ -217,13 +219,30 @@ main {
 }
 /* The UA stylesheet already hides a popover until it's opened; scoping
    `display` to :popover-open (rather than setting it unconditionally)
-   keeps that hiding in force. top/right/bottom are set inline by
-   blocks.js once it knows the trigger's real position -- see there. */
+   keeps that hiding in force. */
 .block-meta:popover-open {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
+}
+/* Direct-child (not descendant) combinators: an article (.menu-top)
+   contains its own paragraphs/items (.menu-bottom), and a descendant
+   selector here would match a nested block's popover too, through its
+   .menu-top ancestor -- exactly backwards from a real bug this had. */
+.menu-bottom > .block-meta {
+    left: auto;
+    top: auto;
+    right: anchor(right);
+    bottom: anchor(top);
+    margin-bottom: 0.3rem;
+}
+.menu-top > .block-meta {
+    left: auto;
+    bottom: auto;
+    right: anchor(right);
+    top: anchor(bottom);
+    margin-top: 0.3rem;
 }
 .block-actions {
     display: flex;
