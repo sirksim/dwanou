@@ -28,6 +28,7 @@ import re
 from lxml import etree
 from lxml.builder import ElementMaker
 
+from src.parser.preamble import MASTHEAD_RENDERED_NAMES
 from src.tree import Node, total_illegible
 
 AKN_NS = "http://docs.oasis-open.org/legaldocml/ns/akn/3.0"
@@ -40,13 +41,13 @@ DW = ElementMaker(namespace=DWANOU_NS, nsmap={"dwanou": DWANOU_NS})
 _ILLEGIBLE_RE = re.compile(r"\[\[\*(.*?)\*\]\]")
 
 
-def _text_el(local_name: str, text: str | None, **attrs: str | None) -> etree._Element:
+def _text_el(local_name: str, text: str | None, *, ns: str = AKN_NS, **attrs: str | None) -> etree._Element:
     """Builds a mixed-content element (`<p>`, `<block>`, ...) from
     plain text, turning each `[[*...*]]` marker into a real `<inline
     name="illisible">` element -- never literal characters, per spec
     3.5's mapping table -- with any best-guess text inside it kept as
     the inline element's own text."""
-    el = etree.Element(f"{{{AKN_NS}}}{local_name}", nsmap=_NSMAP)
+    el = etree.Element(f"{{{ns}}}{local_name}", nsmap=_NSMAP)
     for k, v in attrs.items():
         if v is not None:
             el.set(k, v)
@@ -137,10 +138,14 @@ def _publication(meta: dict):
     )
 
 
-def _proprietary(meta: dict, illegible_count: int):
+def _dw_field(node: Node) -> etree._Element:
+    return _text_el("field", node.text, ns=DWANOU_NS, name=node.name)
+
+
+def _proprietary(meta: dict, illegible_count: int, colophon_fields: list[Node]):
     transcription = meta.get("transcription") or {}
     source = meta.get("source") or {}
-    return E.proprietary(
+    kids = [
         DW.transcription(
             status=str(transcription.get("status", "brute")),
             by=str(transcription.get("by", "")),
@@ -155,8 +160,17 @@ def _proprietary(meta: dict, illegible_count: int):
             "Transcription produite par Dwa Nou ; ne fait pas foi. "
             "Vérifiez toujours contre le scan original et Le Moniteur."
         ),
-        source="#dwanou",
-    )
+    ]
+    if colophon_fields:
+        kids.append(DW.colophon(*(_dw_field(f) for f in colophon_fields)))
+    return E.proprietary(*kids, source="#dwanou")
+
+
+def _colophon_fields(doc: Node) -> list[Node]:
+    for child in doc.children:
+        if child.type == "conclusions":
+            return [c for c in child.children if c.type == "colophon_field"]
+    return []
 
 
 def _build_meta(doc: Node, meta: dict) -> etree._Element:
@@ -170,7 +184,7 @@ def _build_meta(doc: Node, meta: dict) -> etree._Element:
     return E.meta(
         identification,
         _publication(meta),
-        _proprietary(meta, total_illegible(doc)),
+        _proprietary(meta, total_illegible(doc), _colophon_fields(doc)),
     )
 
 
@@ -180,9 +194,13 @@ def _build_preface(node: Node, meta: dict) -> etree._Element:
     # is blockElements | (longTitle | formula | container). The
     # doctype/date still reach the document via <FRBRWork>/<FRBRdate>
     # and <publication> in <meta>; this is just the human-readable title.
-    kids = []
-    if node.heading:
-        kids.append(E.longTitle(_text_el("p", node.heading), eId="preface__longtitle"))
+    fields = {c.name: c.text for c in node.children if c.type == "masthead_field"}
+    kids = [
+        _text_el("block", fields[name], name=name) for name in MASTHEAD_RENDERED_NAMES if fields.get(name)
+    ]
+    title = fields.get("title") or node.heading
+    if title:
+        kids.append(E.longTitle(_text_el("p", title), eId="preface__longtitle"))
     return E.preface(*kids)
 
 
