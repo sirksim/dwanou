@@ -56,7 +56,7 @@
    end up below dozens of paragraphs/list items, practically
    undiscoverable, so it sits next to the article number instead; see
    renderArticle). #}
-<{{ tag }} class="block {{ cssClass }} menu-{{ menuPosition }}" id="{{ node.subId }}" data-block
+<{{ tag }} class="block {{ cssClass }} menu-{{ menuPosition }}" data-block
     data-subid="{{ node.subId }}"
     data-citation="{{ node.label }} — {{ ctx.docLabel }}"
     data-text="{{ node.text }}"
@@ -64,6 +64,13 @@
     data-doclabel="{{ ctx.docLabel }}"
     data-status="{{ ctx.status }}"
     data-qr="{{ node.qrDataUrl }}">
+  {#- A hidden heading, not the outer tag's own id: Pagefind only turns
+     a heading element into its own jump-to-this-block search result,
+     never a plain id on a div/p/li/section. aria-hidden plus
+     visually-hidden keeps it out of sight and out of the screen-reader
+     heading outline -- it exists purely so Pagefind has a heading to
+     find, not as real page content. #}
+  <h6 id="{{ node.subId }}" class="block-anchor visually-hidden" aria-hidden="true">{{ node.label or node.subId }}</h6>
   <div class="block-body">{{ caller() }}</div>
   <button type="button" class="block-menu-trigger" command="toggle-popover" commandfor="{{ menuId }}" aria-label="Actions pour ce passage" data-pagefind-ignore>⋮</button>
   <div class="block-meta" id="{{ menuId }}" popover data-pagefind-ignore>
@@ -127,8 +134,8 @@
 {% endmacro %}
 
 {% macro renderHier(node, ctx) %}
-<section class="hier hier-{{ node.level }}" id="{{ node.subId }}">
-  <h2 class="hier-heading">{{ node.num }}{% if node.heading %} — {{ node.heading }}{% endif %}</h2>
+<section class="hier hier-{{ node.level }}">
+  <h2 class="hier-heading" id="{{ node.subId }}">{{ node.num }}{% if node.heading %} — {{ node.heading }}{% endif %}</h2>
   {% for child in node.children %}
     {% if child.kind == "hier" %}{{ renderHier(child, ctx) }}
     {% elif child.kind == "article" %}{{ renderArticle(child, ctx) }}

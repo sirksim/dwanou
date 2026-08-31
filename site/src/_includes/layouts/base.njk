@@ -18,13 +18,16 @@
     })();
   </script>
   <link rel="stylesheet" href="/assets/css/site.css">
+<link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
   <header class="site-header">
     <a href="/" class="site-title">Dwa Nou</a>
     <nav class="site-nav">
       <a href="/documents/">Textes</a>
-      <a href="/search/">Recherche</a>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<pagefind-modal></pagefind-modal>
       <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Mode sombre</button>
     </nav>
   </header>
