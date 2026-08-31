@@ -17,14 +17,20 @@
       } catch (e) {}
     })();
   </script>
+  {#- pagefind-component-ui.css first: it declares its own --pf-* defaults
+     on :root, and site.css's --pf-* overrides (same specificity) need to
+     load after it to win the cascade. #}
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
   <header class="site-header">
     <a href="/" class="site-title">Dwa Nou</a>
     <nav class="site-nav">
       <a href="/documents/">Textes</a>
-      <a href="/search/">Recherche</a>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<pagefind-modal></pagefind-modal>
       <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Mode sombre</button>
     </nav>
   </header>
@@ -40,5 +46,6 @@
   </footer>
   <script defer src="/assets/js/blocks.js"></script>
   <script defer src="/assets/js/theme-toggle.js"></script>
+  <script defer src="/assets/js/search-modal.js"></script>
 </body>
 </html>
