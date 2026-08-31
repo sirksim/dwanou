@@ -17,9 +17,12 @@
       } catch (e) {}
     })();
   </script>
+  {#- pagefind-component-ui.css first: it declares its own --pf-* defaults
+     on :root, and site.css's --pf-* overrides (same specificity) need to
+     load after it to win the cascade. #}
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
-<link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
-<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
   <header class="site-header">

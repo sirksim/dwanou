@@ -15,6 +15,21 @@
 
     --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Pagefind's Component UI (search modal) reads these -- pointing
+       them at our own tokens, instead of copying color values, means
+       the modal keeps following light/dark and any future palette
+       change automatically. https://pagefind.app/docs/search-ui/ */
+    --pf-text: var(--fg);
+    --pf-text-secondary: var(--muted);
+    --pf-text-muted: var(--muted);
+    --pf-background: var(--bg);
+    --pf-border: var(--border);
+    --pf-border-focus: var(--link);
+    --pf-hover: var(--surface);
+    --pf-mark: var(--fg);
+    --pf-outline-focus: var(--link);
+    --pf-font: var(--sans);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,6 +47,19 @@
         --status-transcrite-fg: #8fbdf0;
         --status-verifiee-bg: #16301f;
         --status-verifiee-fg: #8ed3a8;
+
+        /* Pagefind vars with no equivalent of ours -- straight from the
+           Component UI's own documented dark example, not brand colors. */
+        --pf-skeleton: #2a2a2a;
+        --pf-skeleton-shine: #333;
+        --pf-scroll-shadow: rgba(255, 255, 255, 0.1);
+        --pf-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --pf-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+        --pf-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+        --pf-error-bg: #2a1a1a;
+        --pf-error-border: #5c2828;
+        --pf-error-text: #f87171;
+        --pf-error-text-secondary: #ef4444;
     }
 }
 
@@ -49,6 +77,17 @@
     --status-transcrite-fg: #8fbdf0;
     --status-verifiee-bg: #16301f;
     --status-verifiee-fg: #8ed3a8;
+
+    --pf-skeleton: #2a2a2a;
+    --pf-skeleton-shine: #333;
+    --pf-scroll-shadow: rgba(255, 255, 255, 0.1);
+    --pf-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --pf-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --pf-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --pf-error-bg: #2a1a1a;
+    --pf-error-border: #5c2828;
+    --pf-error-text: #f87171;
+    --pf-error-text-secondary: #ef4444;
 }
 
 * {
